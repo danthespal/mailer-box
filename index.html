@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Harta de pliere a cutiei</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;800&subset=latin-ext&display=swap" rel="stylesheet">
+<style>
+/* VOICE: practical packaging studio, calm and exact
+   IDEA: a printer's proof sheet beside a folded sample box
+   PICTURE: the live 3D sheet going through print, die-cut, stripping and folding
+   COLOUR and TYPE: corrugated kraft ground, ink black, one red crease accent; Archivo
+   LAYOUT: 3D stage on top, process steps and controls under it, faces, flat map and notes below */
+:root{color-scheme:light dark;--bg:light-dark(#efe7da,#1d1a16);--card:light-dark(#fbf7f0,#2a2520);--ink:light-dark(#1b1814,#efe7da);--mute:light-dark(#6b6157,#b3a796);--line:light-dark(#d9cdbb,#3d362e);--red:#d8322b}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Archivo,system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(20px,3vw,44px) max(4vw,16px);max-width:1280px;margin:auto}
+h1{font-size:clamp(28px,4vw,44px);line-height:1.05;margin:0 0 6px;font-weight:800;text-wrap:balance}
+h2{font-size:22px;margin:0 0 10px}
+p.lead{margin:0 0 18px;color:var(--mute);max-width:70ch}
+.stage{position:relative;height:min(68vh,620px);min-height:360px;background:radial-gradient(circle at 50% 35%,light-dark(#fffaf2,#332d26),light-dark(#e2d6c4,#16130f));border-radius:14px;overflow:hidden;border:1px solid var(--line)}
+.stage canvas{display:block;width:100%;height:100%}
+.hud{position:absolute;left:14px;top:12px;font-size:14px;font-weight:600;background:var(--card);padding:6px 10px;border-radius:8px;border:1px solid var(--line);max-width:calc(100% - 28px)}
+.ctl{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:14px 0}
+.ctl input[type=range]{flex:1 1 260px;accent-color:var(--red);height:44px}
+button,label.btn{font:600 15px Archivo,sans-serif;min-height:44px;padding:0 16px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+button:focus-visible,label.btn:focus-within,input:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+button.on{background:var(--ink);color:var(--bg)}
+.steps{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 8px;margin:0;list-style:none}
+.steps li{flex:none}.steps button{flex:none;white-space:nowrap;min-height:40px;font-size:14px;padding:0 12px}
+.steps button b{color:var(--red);margin-right:2px}
+.steps button.on b{color:inherit}
+#desc{margin:4px 0 0;font-size:15px;color:var(--mute);max-width:90ch;min-height:3em}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:start}
+@media(max-width:820px){.grid{grid-template-columns:minmax(0,1fr)}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px}
+.legend{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.legend li{display:grid;grid-template-columns:22px minmax(0,1fr) auto;gap:10px;align-items:start;font-size:15px}
+.sw{width:22px;height:22px;border-radius:5px;border:1px solid #0003;margin-top:2px}
+.dim{color:var(--mute);white-space:nowrap;font-size:14px}
+.legend small{display:block;color:var(--mute);font-size:13px}
+#flat{width:100%;height:auto;border-radius:10px;border:1px solid var(--line);background:#fff}
+.keys{display:flex;flex-wrap:wrap;gap:6px 16px;margin:10px 0 0;font-size:14px}
+.keys span{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+.keys i{display:inline-block;width:22px;height:0;border-top:3px solid}
+ul.tips{margin:0;padding-left:20px}ul.tips li{margin:6px 0}
+.note{font-size:13px;color:var(--mute)}
+</style>
+</head>
+<body>
+<div class="band">
+  <h1>Cutia ta de 290 × 195 × 55 mm, de la coală la cutie închisă</h1>
+  <p class="lead">Simularea urmează tot procesul: tipar, ștanțare, îndepărtarea deșeului și fiecare pliere până la închizătoarea de siguranță. Fiecare față imprimabilă are o culoare și o etichetă, iar săgeata ▲ arată susul graficii. Trage de cutie ca să o rotești.</p>
+  <div class="stage" id="stage"><div class="hud" id="hud">Se încarcă 3D…</div></div>
+  <div class="ctl">
+    <button id="play" aria-label="Pornește animația">▶ Redă</button>
+    <input type="range" id="t" min="0" max="1000" value="0" aria-label="Progresul procesului">
+    <button data-v="top">Sus</button><button data-v="persp">3D</button><button data-v="front">Față</button><button data-v="back">Spate</button><button data-v="side">Lateral</button><button data-v="under">Dedesubt</button>
+  </div>
+  <ol class="steps" id="steps"></ol>
+  <p id="desc" aria-live="polite"></p>
+  <div class="ctl">
+    <button id="mLabels" class="on">Etichete fețe</button>
+    <label class="btn">Încarcă grafica mea<input type="file" id="art" accept="image/*" hidden></label>
+    <button id="mLines" class="on">Linii ștanță: vizibile</button>
+    <button id="mInside">Interior: kraft</button>
+    <span class="note">Imaginea trebuie să acopere toată pagina PDF (610 × 700 mm), aliniată cu macheta, exact cum o exporți din fișierul de design.</span>
+  </div>
+</div>
+<div class="band grid">
+  <div class="card">
+    <h2>Fețele și ce devin</h2>
+    <ul class="legend" id="legend"></ul>
+  </div>
+  <div class="card">
+    <h2>Harta de print desfășurată</h2>
+    <img id="flat" alt="Macheta cu fiecare față etichetată, liniile de bleed, tăiere și big, și o săgeată care arată susul">
+    <div class="keys"><span><i style="border-color:#2fa84f"></i>Bleed (limita tiparului)</span><span><i style="border-color:#1e2d5b"></i>Tăiere</span><span><i style="border-color:#d8322b;border-top-style:dashed"></i>Big (pliere)</span><span><i style="border-color:#9a9184;border-top-width:8px;opacity:.5"></i>Deșeu</span></div>
+    <p class="note">Văzută dinspre fața imprimată (exterioară), ca în PDF-ul tău.</p>
+  </div>
+</div>
+<div class="band grid">
+  <div class="card">
+    <h2>Ce cade la ștanțare</h2>
+    <ul class="tips">
+      <li><b>Tot ce e în afara liniei albastre se pierde.</b> Inelul de bleed are 5 mm de jur împrejur: acolo culoarea de fundal trebuie să continue, dar nimic important nu rămâne pe cutie.</li>
+      <li><b>Golurile dintre clapete sunt deșeu.</b> Între urechi, clapetele antipraf, lateralele și clapeta de închidere sunt decupaje în formă de V și colțuri care se aruncă. Textul care trece peste ele se taie.</li>
+      <li><b>Patru fâșii de 1 × 39 mm se scot din fund</b>, pe muchia cu lateralele. Sunt fantele în care intră urechiușele pereților interiori.</li>
+      <li><b>Patru tăieturi nu scot material:</b> fanta de 118 mm de la baza feței, limba de blocare din mijlocul feței și din fund, golul de 60 mm cu semicerc dintre clapeta de închidere și lamelă și tăieturile mici de la lamelă. Grafica de peste ele rămâne, dar se desparte la pliere.</li>
+    </ul>
+  </div>
+  <div class="card">
+    <h2>Cum se închide (închizătoarea de siguranță)</h2>
+    <ul class="tips">
+      <li>Înainte de capac, <b>limba</b> din mijlocul feței (58 × 30 mm) se pliază la 90° în sus și stă în fereastra de 58 mm a feței.</li>
+      <li>Clapetele antipraf și urechile clapetei de închidere se pliază înainte să închizi capacul.</li>
+      <li>Clapeta de închidere coboară <b>prin fața</b> peretelui FAȚĂ. Urechile ei intră prin fanta de circa 0,5 mm dintre peretele lateral și FAȚĂ, în golul dintre peretele lateral exterior și cel interior.</li>
+      <li>Lamela de 116 mm se îndoaie și intră prin <b>fanta de 118 mm</b> de la baza feței. Limba se ridică puțin ca lamela să treacă pe sub ea.</li>
+      <li>Limba coboară peste lamelă, iar partea ridicată a limbii rămâne în <b>golul de 60 mm</b> dintre clapetă și lamelă, în spatele clapetei. Lamela rămâne prinsă sub limbă, așa că nu mai poate ieși, iar capacul nu se poate ridica.</li>
+      <li class="note">Toate cotele se potrivesc: balamaua urechilor e chiar în fanta de lângă FAȚĂ, fereastra are lățimea limbii, lamela de 116 mm intră în fanta de 118 mm, iar limba de 58 mm trece prin golul de 60 mm. Singurul pas în care cartonul trebuie să se îndoaie e intrarea lamelei.</li>
+    </ul>
+  </div>
+</div>
+<div class="band">
+  <div class="card">
+    <h2>Cum pui corect grafica</h2>
+    <ul class="tips">
+      <li><b>Fața văzută de client e clapeta de închidere, nu panoul FAȚĂ.</b> Clapeta acoperă FAȚĂ complet, iar FAȚĂ se vede doar la deschidere, ca o a doua „surpriză”.</li>
+      <li><b>Capacul, fundul și clapeta de închidere sunt cu susul în jos pe machetă.</b> Rotește grafica lor cu 180°, la fel și pentru FAȚĂ. Așa fundul se citește drept când răstorni cutia văzută din față.</li>
+      <li><b>Limba de blocare stă în interior, în spatele clapetei.</b> Nu se vede pe cutia închisă, dar apare când deschizi cutia. Pe machetă ocupă zona de 58 × 30 mm de jos de la mijlocul feței, plus 58 × 30 mm din fund.</li>
+      <li><b>Cele două laterale sunt rotite cu 90°.</b> Susul lor este spre exterior, spre marginile colii.</li>
+      <li><b>Pereții interiori se imprimă pe aceeași față ca exteriorul.</b> Se rulează spre interior, deci sunt locul ideal pentru un mesaj „în interior” fără tipar față-verso.</li>
+      <li>Ține textele importante la circa 5 mm de biguri și tăieturi. Prelungește culoarea de fundal până la linia verde de bleed.</li>
+      <li>Urechile, clapetele antipraf și lamela nu se văd când cutia e închisă, așa că acolo ajunge o culoare plină.</li>
+    </ul>
+  </div>
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+<script>
+{
+const G={"cut":[[160.47,88.8],[160.97,88.3],[246.99,88.3],[246.99,71.65],[247.25,69.03],[248.01,66.59],[249.21,64.38],[250.8,62.46],[252.72,60.87],[254.93,59.67],[257.37,58.91],[259.99,58.65],[350.01,58.65],[352.63,58.91],[355.07,59.67],[357.28,60.87],[359.2,62.46],[360.79,64.38],[361.99,66.59],[362.75,69.03],[363.01,71.65],[363.01,88.3],[449.03,88.3],[449.53,88.8],[459.2,89.65],[468.21,92.07],[476.37,95.9],[483.47,100.97],[489.34,107.12],[493.76,114.18],[496.56,121.98],[497.54,130.36],[497.29,132.78],[496.59,135.03],[495.49,137.07],[494.02,138.85],[492.24,140.31],[490.21,141.42],[487.95,142.12],[485.53,142.36],[449.53,142.36],[449.39,142.42],[449.27,142.51],[449.17,142.61],[449.09,142.73],[449.04,142.87],[449.01,143.01],[449.01,143.16],[449.05,143.31],[449.07,143.37],[449.1,143.43],[449.13,143.49],[449.17,143.54],[449.21,143.59],[449.26,143.64],[449.31,143.68],[449.37,143.72],[493.02,159.6],[495.14,160.57],[497.06,161.83],[498.74,163.35],[500.17,165.09],[501.33,167.04],[502.18,169.14],[502.71,171.37],[502.89,173.7],[502.89,307.91],[502.7,310.27],[502.16,312.54],[501.28,314.66],[500.1,316.62],[498.63,318.38],[496.9,319.9],[494.94,321.15],[492.77,322.1],[449.38,337.04],[449.27,337.08],[449.18,337.15],[449.09,337.22],[449.02,337.31],[448.96,337.41],[448.91,337.51],[448.89,337.63],[448.88,337.74],[448.89,337.88],[448.93,338.0],[448.99,338.11],[449.07,338.2],[449.16,338.28],[449.27,338.34],[449.4,338.38],[449.53,338.39],[527.54,338.39],[527.54,390.45],[451.53,390.45],[449.67,391.82],[449.64,391.85],[449.61,391.88],[449.58,391.91],[449.56,391.95],[449.54,392.02],[449.53,392.06],[449.53,392.17],[449.55,392.24],[449.59,392.3],[449.63,392.35],[449.68,392.39],[449.74,392.43],[449.81,392.45],[449.88,392.45],[504.59,392.45],[505.59,392.85],[558.55,392.85],[558.55,431.14],[560.8,431.39],[560.8,469.89],[558.55,470.14],[558.55,509.15],[560.8,509.4],[560.8,547.9],[558.55,548.16],[558.55,586.44],[505.59,586.44],[504.59,586.84],[449.73,586.84],[449.66,586.84],[449.59,586.86],[449.53,586.9],[449.48,586.94],[449.44,586.99],[449.4,587.05],[449.38,587.12],[449.38,587.19],[449.39,587.27],[449.41,587.34],[449.43,587.38],[449.46,587.41],[449.49,587.44],[449.52,587.47],[451.38,588.84],[527.39,588.84],[527.39,641.05],[449.38,641.05],[82.61,641.05],[82.61,588.84],[158.62,588.84],[160.48,587.47],[160.51,587.44],[160.54,587.41],[160.58,587.34],[160.6,587.31],[160.62,587.23],[160.61,587.12],[160.59,587.05],[160.56,586.99],[160.52,586.94],[160.47,586.9],[160.41,586.86],[160.34,586.84],[160.27,586.84],[105.41,586.84],[104.41,586.44],[51.45,586.44],[51.45,548.16],[49.2,547.9],[49.2,509.4],[51.45,509.15],[51.45,470.14],[49.2,469.89],[49.2,431.39],[51.45,431.14],[51.45,392.85],[104.41,392.85],[105.41,392.45],[160.12,392.45],[160.19,392.45],[160.26,392.43],[160.32,392.39],[160.37,392.35],[160.41,392.3],[160.44,392.24],[160.46,392.17],[160.47,392.1],[160.46,392.02],[160.43,391.95],[160.41,391.91],[160.39,391.88],[160.36,391.85],[160.33,391.82],[158.47,390.45],[82.46,390.45],[82.46,338.39],[160.47,338.39],[160.6,338.38],[160.72,338.34],[160.83,338.28],[160.93,338.2],[161.01,338.11],[161.07,338.0],[161.11,337.88],[161.12,337.74],[161.11,337.63],[161.08,337.51],[161.04,337.41],[160.98,337.31],[160.91,337.22],[160.82,337.15],[160.72,337.08],[160.62,337.04],[117.23,322.1],[115.06,321.15],[113.09,319.9],[111.37,318.38],[109.9,316.62],[108.72,314.66],[107.84,312.54],[107.3,310.27],[107.11,307.91],[107.11,173.7],[107.29,171.37],[107.82,169.14],[108.67,167.04],[109.82,165.09],[111.25,163.35],[112.94,161.83],[114.86,160.57],[116.98,159.6],[160.63,143.72],[160.73,143.67],[160.83,143.61],[160.91,143.53],[160.99,143.44],[161.04,143.34],[161.09,143.24],[161.11,143.13],[161.12,143.01],[161.11,142.88],[161.07,142.76],[161.01,142.65],[160.93,142.55],[160.83,142.47],[160.72,142.41],[160.6,142.37],[160.47,142.36],[124.46,142.36],[122.05,142.12],[119.79,141.42],[117.75,140.31],[115.98,138.85],[114.51,137.07],[113.41,135.03],[112.71,132.78],[112.46,130.36],[113.44,121.98],[116.24,114.18],[120.66,107.12],[126.52,100.97],[133.63,95.9],[141.78,92.07],[150.8,89.65]],"bleed":[[124.46,147.36],[135.99,147.36],[115.27,154.9],[113.83,155.49],[112.45,156.17],[111.15,156.94],[109.92,157.81],[108.77,158.77],[107.68,159.83],[106.67,160.98],[105.73,162.23],[104.88,163.54],[104.15,164.88],[103.52,166.26],[103.01,167.68],[102.62,169.13],[102.34,170.62],[102.17,172.14],[102.11,173.7],[102.11,307.91],[102.17,309.49],[102.34,311.04],[102.63,312.55],[103.04,314.02],[103.56,315.45],[104.2,316.85],[104.96,318.21],[105.83,319.53],[106.79,320.78],[107.83,321.94],[108.95,323.0],[110.13,323.96],[111.39,324.82],[112.72,325.59],[114.12,326.25],[115.6,326.83],[134.68,333.39],[77.46,333.39],[77.46,387.85],[46.45,387.85],[46.45,426.66],[44.2,426.91],[44.2,474.37],[46.45,474.62],[46.45,504.67],[44.2,504.92],[44.2,552.38],[46.45,552.63],[46.45,591.44],[77.61,591.44],[77.61,646.05],[532.39,646.05],[532.39,591.44],[563.55,591.44],[563.55,552.63],[565.8,552.38],[565.8,504.92],[563.55,504.67],[563.55,474.62],[565.8,474.37],[565.8,426.91],[563.55,426.66],[563.55,387.85],[532.54,387.85],[532.54,333.39],[475.32,333.39],[494.4,326.83],[495.87,326.25],[497.28,325.59],[498.61,324.82],[499.87,323.96],[501.05,323.0],[502.16,321.94],[503.2,320.78],[504.17,319.53],[505.04,318.21],[505.8,316.85],[506.44,315.45],[506.96,314.02],[507.37,312.55],[507.66,311.04],[507.83,309.49],[507.89,307.91],[507.89,173.7],[507.83,172.14],[507.66,170.62],[507.38,169.13],[506.98,167.68],[506.47,166.26],[505.85,164.88],[505.12,163.54],[504.27,162.23],[503.33,160.98],[502.32,159.83],[501.23,158.77],[500.08,157.81],[498.85,156.94],[497.55,156.17],[496.17,155.49],[494.73,154.9],[474.01,147.36],[485.53,147.36],[487.26,147.28],[488.93,147.05],[490.53,146.66],[492.06,146.12],[493.53,145.42],[494.94,144.56],[496.28,143.55],[497.56,142.38],[498.72,141.1],[499.74,139.76],[500.59,138.36],[501.29,136.89],[501.84,135.35],[502.23,133.75],[502.46,132.09],[502.54,130.36],[502.29,125.58],[501.55,120.97],[500.32,116.56],[498.59,112.32],[496.37,108.26],[493.66,104.39],[490.45,100.7],[486.75,97.19],[482.98,94.2],[479.03,91.58],[474.91,89.34],[470.61,87.48],[466.13,86.0],[461.47,84.9],[456.64,84.18],[451.63,83.83],[451.1,83.3],[368.01,83.3],[368.01,71.65],[367.93,69.82],[367.68,68.06],[367.27,66.36],[366.69,64.74],[365.95,63.18],[365.05,61.69],[363.97,60.27],[362.74,58.92],[361.39,57.68],[359.96,56.61],[358.48,55.71],[356.92,54.96],[355.29,54.39],[353.6,53.98],[351.84,53.73],[350.01,53.65],[259.99,53.65],[258.16,53.73],[256.4,53.98],[254.7,54.39],[253.08,54.96],[251.52,55.71],[250.03,56.61],[248.61,57.68],[247.26,58.92],[246.02,60.27],[244.95,61.69],[244.05,63.18],[243.31,64.74],[242.73,66.36],[242.32,68.06],[242.07,69.82],[241.99,71.65],[241.99,83.3],[158.9,83.3],[158.37,83.83],[153.36,84.18],[148.52,84.9],[143.87,86.0],[139.39,87.48],[135.09,89.34],[130.96,91.58],[127.02,94.2],[123.25,97.19],[119.55,100.7],[116.34,104.39],[113.63,108.26],[111.41,112.32],[109.68,116.56],[108.45,120.97],[107.71,125.58],[107.46,130.36],[107.54,132.09],[107.77,133.75],[108.16,135.35],[108.71,136.89],[109.41,138.36],[110.26,139.76],[111.27,141.1],[112.44,142.38],[113.72,143.55],[115.06,144.56],[116.47,145.42],[117.94,146.12],[119.47,146.66],[121.07,147.05],[122.74,147.28]],"arc":[[297.0,87.65],[313.0,87.65],[312.84,89.26],[312.37,90.77],[311.63,92.13],[310.66,93.31],[309.47,94.29],[308.11,95.02],[306.61,95.49],[305.0,95.65],[303.39,95.49],[301.88,95.02],[300.53,94.29],[299.34,93.31],[298.36,92.13],[297.63,90.77],[297.16,89.26]],"U":[[275.99,587.84],[275.99,608.84],[276.16,610.45],[276.62,611.95],[277.36,613.31],[278.34,614.5],[279.52,615.48],[280.88,616.21],[282.38,616.68],[284.0,616.84],[326.0,616.84],[327.62,616.68],[329.12,616.21],[330.48,615.48],[331.66,614.5],[332.64,613.31],[333.38,611.95],[333.84,610.45],[334.0,608.84],[334.0,587.84]]};
+const PW=610,PH=700,S=4,c=G.cut;
+const C=(i,j)=>c.slice(i,j+1);
+const rect=(x1,y1,x2,y2)=>[[x1,y1],[x2,y1],[x2,y2],[x1,y2]];
+const BOARD=rect(34,43,576,656);
+const SLIV=[rect(160.12,431.14,161.12,470.14),rect(160.12,509.15,161.12,548.16),rect(448.88,431.14,449.88,470.14),rect(448.88,509.15,449.88,548.16)];
+const arcB=G.arc.slice(2);
+// steps: [t start, t end, title, description, camera]
+const ST=[
+ [0,.06,'Tipar','Coala de carton este imprimată până la linia verde de bleed. Liniile de ștanță sunt arătate doar ca ghid.','top'],
+ [.06,.14,'Ștanțare','Cuțitele taie pe linia albastră și presează bigurile pe liniile roșii. Fanta de la baza feței, limba din fund și golul dintre clapetă și lamelă se taie acum.','top'],
+ [.14,.24,'Scoaterea deșeului','Rama exterioară, inelul de bleed, golurile dintre clapete și cele 4 fâșii de 1 × 39 mm din fund cad. Tot ce era imprimat acolo se pierde.','top'],
+ [.24,.30,'Întoarcerea colii','Coala se întoarce cu fața imprimată în jos, ca exteriorul să rămână în afară.','persp'],
+ [.30,.37,'Fața și spatele','Se ridică peretele FAȚĂ și cel din spate. Limba din mijlocul feței rămâne culcată și iese prin fereastra de 58 × 30 mm.','persp'],
+ [.37,.43,'Urechile','Cele 4 urechi ale feței și spatelui se pliază spre interior.','persp'],
+ [.43,.50,'Lateralele','Se ridică pereții laterali exteriori, peste urechi.','persp'],
+ [.50,.58,'Rularea','Pereții interiori se rulează peste muchia de sus și coboară în interior. Urechiușele lor intră în cele 4 fante din fund, iar urechile rămân prinse între cele două straturi.','persp'],
+ [.58,.63,'Limba se ridică','Limba din mijlocul feței se pliază la 90° în sus și stă în fereastra de 58 × 30 mm a feței.','front'],
+ [.63,.67,'Clapetele','Se pliază clapetele antipraf și urechile clapetei de închidere, cât capacul e încă deschis.','persp'],
+ [.67,.77,'Închiderea capacului','Capacul coboară. Clapetele antipraf intră în cutie, lângă pereții interiori. Clapeta de închidere rămâne deocamdată întinsă în față.','persp'],
+ [.77,.83,'Clapeta de închidere','Clapeta coboară prin fața peretelui FAȚĂ. Urechile ei se rotesc odată cu ea și intră prin fanta îngustă dintre perete lateral și FAȚĂ, în golul dintre peretele lateral exterior și cel interior.','persp'],
+ [.83,.91,'Lamela','Limba se ridică puțin, iar lamela se îndoaie și intră prin fanta de 118 mm de la baza feței, apoi alunecă pe fundul cutiei. Aici cartonul trebuie să se îndoaie: o lamelă rigidă de 30 mm n-ar trece printr-o fantă de 1 mm.','front'],
+ [.91,.97,'Blocarea','Limba coboară peste lamelă. Partea ridicată a limbii rămâne în golul dintre clapeta de închidere și lamelă, în spatele clapetei, iar lamela rămâne prinsă sub limbă.','front'],
+ [.97,1.001,'Gata','Cutia închisă. În față se vede doar clapeta de închidere.','persp']
+];
+const N=[
+ {id:'base',poly:[[160.12,392.45],[449.88,392.45],[449.88,431.14],[448.88,431.14],[448.88,470.14],[449.88,470.14],[449.88,509.15],[448.88,509.15],[448.88,548.16],[449.88,548.16],[449.88,586.84],[364.01,586.84],[364.01,587.84],[334,587.84],[334,556.8],[276,556.8],[275.99,587.84],[245.99,587.84],[245.99,586.84],[160.12,586.84],[160.12,548.16],[161.12,548.16],[161.12,509.15],[160.12,509.15],[160.12,470.14],[161.12,470.14],[161.12,431.14],[160.12,431.14]],kind:'out',name:'FUND',up:[0,0,1],col:'#b9c2cf',sub:'Exteriorul bazei. Ca și capacul, e cu susul în jos pe machetă, ca să se citească drept când răstorni cutia văzută din față.'},
+ {id:'tA',parent:'base',poly:rect(276,556.8,334,586.84),h:[[276,556.8],[334,556.8]],fn:t=>[aTh(t),-1.2*stage(t,.91,.97)],kind:'hid',col:'#b9c2cf'},
+ {id:'tB',parent:'tA',poly:[[275.99,586.84],[334,586.84],...G.U.slice().reverse()],h:[[276,586.84],[334,586.84]],fn:t=>[90*stage(t,.58,.63),-.8*stage(t,.58,.63)],kind:'front',col:'#f4a38c'},
+ {id:'front',parent:'base',poly:[[160.27,586.84],[245.99,586.84],[245.99,587.84],...G.U,[364.01,587.84],[364.01,586.84],...C(124,138),[449.38,641.05],[160.61,641.05],...C(146,158)],h:[[160.27,586.84],[449.73,586.84]],k:[[.30,0,0],[.37,90,0]],kind:'part',nohatch:1,name:'FAȚĂ',up:[0,1,0],col:'#f4a38c',sub:'Acoperită de clapeta de închidere. Se vede doar cu capacul deschis.'},
+ {id:'back',parent:'base',poly:[...C(84,91),...C(102,109),...C(174,182),...C(192,200)],h:[[160.12,392.45],[449.88,392.45]],k:[[.30,0,0],[.37,90,0]],kind:'out',name:'SPATE',up:[0,1,0],col:'#9cc3f5',sub:'Tot aici e și balamaua capacului.'},
+ {id:'feL',parent:'front',poly:[...C(143,146),[160.61,641.05]],h:[[160.6,587.3],[160.6,641.05]],k:[[.37,0,0],[.43,90,-1]],kind:'hid',name:'Ureche',col:'#d7d2ca'},
+ {id:'feR',parent:'front',poly:C(138,142),h:[[449.4,587.3],[449.4,641.05]],k:[[.37,0,0],[.43,90,-1]],kind:'hid',name:'Ureche',col:'#d7d2ca'},
+ {id:'beL',parent:'back',poly:C(182,192),h:[[160.47,338.39],[160.47,392.1]],k:[[.37,0,0],[.43,90,-1]],kind:'hid',name:'Ureche',col:'#d7d2ca'},
+ {id:'beR',parent:'back',poly:C(91,102),h:[[449.53,338.39],[449.53,392.1]],k:[[.37,0,0],[.43,90,-1]],kind:'hid',name:'Ureche',col:'#d7d2ca'},
+ {id:'soL',parent:'base',poly:rect(105.41,392.45,160.12,586.84),h:[[160.12,392.45],[160.12,586.84]],k:[[.43,0,0],[.50,90,0]],kind:'out',side:1,name:'LATERAL',up:[0,1,0],col:'#a6e3b8'},
+ {id:'soR',parent:'base',poly:rect(449.88,392.45,504.59,586.84),h:[[449.88,392.45],[449.88,586.84]],k:[[.43,0,0],[.50,90,0]],kind:'out',side:1,name:'LATERAL',up:[0,1,0],col:'#cdb4f5'},
+ {id:'siL',parent:'soL',poly:C(160,173),h:[[105.41,392.45],[105.41,586.84]],k:[[.50,0,0],[.58,180,3]],kind:'in',name:'PERETE INTERIOR',up:[0,1,0],col:'#fbd3df',sub:'Se rulează spre interior. Fața imprimată privește în cutie.'},
+ {id:'siR',parent:'soR',poly:C(110,123),h:[[504.59,392.45],[504.59,586.84]],k:[[.50,0,0],[.58,180,3]],kind:'in',name:'PERETE INTERIOR',up:[0,1,0],col:'#fbd3df',sub:'Se rulează spre interior. Fața imprimată privește în cutie.'},
+ {id:'lid',parent:'back',poly:rect(161.12,143,448.88,337.74),h:[[161.12,337.74],[448.88,337.74]],k:[[.67,0,0],[.77,90,.3]],kind:'out',name:'CAPAC (SUS)',up:[0,0,-1],col:'#ffd27a',sub:'Fața principală. Prinsă în balama la spate.'},
+ {id:'dL',parent:'lid',poly:C(200,235),h:[[161.12,143],[161.12,337.74]],k:[[.63,0,0],[.67,90,-3.5]],kind:'part',name:'Clapetă antipraf',col:'#e6e0d6',sub:'Intră în interior, lângă pereți. Se vede doar cu capacul deschis.'},
+ {id:'dR',parent:'lid',poly:C(46,83),h:[[448.88,143],[448.88,337.74]],k:[[.63,0,0],[.67,90,-3.5]],kind:'part',name:'Clapetă antipraf',col:'#e6e0d6'},
+ {id:'tuck',parent:'lid',poly:[[160.97,88.3],[246.99,88.3],[246.99,88.7],[274.99,88.7],[274.99,87.65],[335,87.65],[335,88.7],[363.01,88.7],[363.01,88.3],[449.03,88.3],[449.53,88.8],[449.53,142.36],[448.88,143],[161.12,143],[160.47,142.36],[160.47,88.8]],h:[[161.12,143],[448.88,143]],k:[[.77,0,0],[.83,90,1.2]],kind:'out',name:'CLAPETĂ DE ÎNCHIDERE',up:[0,1,0],col:'#f6b26b',sub:'Vine peste FAȚĂ, deci e fața pe care o vede clientul când cutia e închisă.'},
+ {id:'teL',parent:'tuck',poly:[...C(243,259),c[0]],h:[[160.47,88.8],[160.47,142.36]],k:[[.63,0,0],[.67,90,0]],kind:'hid',col:'#d7d2ca'},
+ {id:'teR',parent:'tuck',poly:C(23,40),h:[[449.53,88.8],[449.53,142.36]],k:[[.63,0,0],[.67,90,0]],kind:'hid',col:'#d7d2ca'},
+ {id:'lock',parent:'tuck',custom:1,poly:[...C(2,21),[363.01,88.7],[246.99,88.7]],kind:'hid',name:'Lamelă',col:'#d7d2ca'}
+];
+const byId={};N.forEach(n=>byId[n.id]=n);
+const ease=x=>x<.5?2*x*x:1-(-2*x+2)**2/2;
+const clamp=x=>Math.min(1,Math.max(0,x));
+const stage=(t,a,b)=>ease(clamp((t-a)/(b-a)));
+const D2R=Math.PI/180;
+function aTh(t){ // tongue base: lifts a little to let the lock tab slide under, then settles on it
+  if(t<.83)return 0;if(t<.85)return 20*stage(t,.83,.85);if(t<.91)return 20;return 20*(1-stage(t,.91,.97));}
+function wallPhi(th,sign){const cv=Math.max(-1,Math.min(1,(29.2-30*Math.cos(th*D2R))/30));return sign*Math.acos(cv)/D2R;}
+function bPhi(t){ // tongue tip world angle (deg from forward, up positive)
+  if(t<.58)return 0;if(t<.63)return -44.6*stage(t,.58,.63);if(t<.91)return -44.6;
+  if(t<.92)return wallPhi(aTh(t),-1);if(t<.93){const f=stage(t,.92,.93);return -13.3+26.6*f;}
+  return wallPhi(aTh(t),1);}
+// flexible lock tab path, relative to its fold line (dy forward, dz up), arclength samples 0..30 mm
+const LE=[-1.55,-0.36],LN=60;
+function bz(P,t){const a=1-t;return[a*a*a*P[0][0]+3*a*a*t*P[1][0]+3*a*t*t*P[2][0]+t*t*t*P[3][0],a*a*a*P[0][1]+3*a*a*t*P[1][1]+3*a*t*t*P[2][1]+t*t*t*P[3][1]];}
+function bzPts(P,n){const o=[];for(let i=0;i<=n;i++)o.push(bz(P,i/n));return o;}
+function plen(p){let L=0;for(let i=1;i<p.length;i++)L+=Math.hypot(p[i][0]-p[i-1][0],p[i][1]-p[i-1][1]);return L;}
+function ctl(al,T,ga,k){return[[0,0],[k*Math.cos(al),k*Math.sin(al)],[T[0]-k*Math.cos(ga),T[1]-k*Math.sin(ga)],T];}
+function solveK(al,T,ga,ell){if(plen(bzPts(ctl(al,T,ga,0),60))>=ell)return 0;let lo=0,hi=200;for(let i=0;i<30;i++){const m=(lo+hi)/2;if(plen(bzPts(ctl(al,T,ga,m),60))<ell)lo=m;else hi=m;}return lo;}
+function resample(p,ell){const cum=[0];for(let i=1;i<p.length;i++)cum.push(cum[i-1]+Math.hypot(p[i][0]-p[i-1][0],p[i][1]-p[i-1][1]));const tot=cum[cum.length-1]||1;
+  return v=>{const s=Math.min(v,ell)*tot/ell;let j=0;while(j<p.length-2&&cum[j+1]<s)j++;const f=Math.min(1,(s-cum[j])/Math.max(1e-9,cum[j+1]-cum[j]));return[p[j][0]+(p[j+1][0]-p[j][0])*f,p[j][1]+(p[j+1][1]-p[j][1])*f];};}
+function lamPath(t){
+  if(t<.83)return v=>[0,-v];
+  if(t<.86){const s=stage(t,.83,.86),al=(-90+150*s)*D2R,ga=(-90-90*s)*D2R;
+    const T=[2*s*(1-s)*28+s*s*LE[0],(1-s)*(1-s)*-30+2*s*(1-s)*-12+s*s*LE[1]];
+    const P=bzPts(ctl(al,T,ga,solveK(al,T,ga,30)),120);return resample(P,30);}
+  const L=28.4*stage(t,.86,.91),ell=30-L,k=solveK(60*D2R,LE,Math.PI,ell),f=resample(bzPts(ctl(60*D2R,LE,Math.PI,k),120),ell);
+  return v=>v<=ell?f(v):[LE[0]-(v-ell),LE[1]];}
+function kf(k,t){ // keyframes [t,angle,off] -> [angle,off]
+  if(!k)return[0,0];if(t<=k[0][0])return[k[0][1],k[0][2]];
+  for(let i=1;i<k.length;i++)if(t<=k[i][0]){const a=k[i-1],b=k[i],f=ease((t-a[0])/(b[0]-a[0]));return[a[1]+(b[1]-a[1])*f,a[2]+(b[2]-a[2])*f];}
+  const l=k[k.length-1];return[l[1],l[2]];}
+const hud=document.getElementById('hud'),desc=document.getElementById('desc');
+const stepsEl=document.getElementById('steps');
+stepsEl.innerHTML=ST.map((s,i)=>`<li><button data-s="${i}"><b>${i+1}</b> ${s[2]}</button></li>`).join('');
+const stepAt=t=>Math.max(0,ST.findIndex(s=>t<s[1]));
+if(!window.THREE){hud.textContent='Biblioteca 3D nu s-a putut încărca.';}
+else{
+const host=document.getElementById('stage');
+const R=new THREE.WebGLRenderer({antialias:true,alpha:true});R.setPixelRatio(Math.min(2,devicePixelRatio));host.prepend(R.domElement);
+const scene=new THREE.Scene(),cam=new THREE.PerspectiveCamera(35,1,1,6000);
+scene.add(new THREE.HemisphereLight(0xffffff,0x8a7a66,.75));const sun=new THREE.DirectionalLight(0xffffff,.65);sun.position.set(300,600,500);scene.add(sun);const fill=new THREE.DirectionalLight(0xffffff,.4);fill.position.set(-300,300,-600);scene.add(fill);const low=new THREE.DirectionalLight(0xffffff,.5);low.position.set(100,-600,300);scene.add(low);
+const ctr=new THREE.OrbitControls(cam,R.domElement);ctr.enableDamping=true;ctr.target.set(0,30,0);
+const outer=new THREE.Group(),inner=new THREE.Group(),shift=new THREE.Group();
+inner.rotation.x=-Math.PI/2;shift.position.set(-305,489.6,0);scene.add(outer);outer.add(inner);inner.add(shift);
+const cv=document.createElement('canvas');cv.width=PW*S;cv.height=PH*S;const g=cv.getContext('2d');
+const tex=new THREE.CanvasTexture(cv);tex.anisotropy=8;let artTex=null,showLines=true,useArt=false;
+const PO={polygonOffset:true,polygonOffsetFactor:1,polygonOffsetUnits:1};
+const outMat=new THREE.MeshStandardMaterial({map:tex,side:THREE.FrontSide,roughness:.85,...PO});
+const inMat=new THREE.MeshStandardMaterial({color:0xc49a62,side:THREE.BackSide,roughness:.95,...PO});
+const wOut=new THREE.MeshStandardMaterial({map:tex,side:THREE.FrontSide,roughness:.85,transparent:true,polygonOffset:true,polygonOffsetFactor:2,polygonOffsetUnits:2});
+const wIn=new THREE.MeshStandardMaterial({color:0xc49a62,side:THREE.BackSide,roughness:.95,transparent:true,polygonOffset:true,polygonOffsetFactor:2,polygonOffsetUnits:2});
+const edgeMat=new THREE.LineBasicMaterial({color:0x3a3027});
+const cutMat=new THREE.LineBasicMaterial({color:0x2f6bff,transparent:true,opacity:0});
+const V=(x,y)=>new THREE.Vector3(x,-y,0);
+const shape=p=>new THREE.Shape(p.map(([x,y])=>new THREE.Vector2(x,-y)));
+function geom(sh){const geo=new THREE.ShapeGeometry(sh);const p=geo.attributes.position,uv=geo.attributes.uv;
+  for(let i=0;i<p.count;i++)uv.setXY(i,p.getX(i)/PW,1+p.getY(i)/PH);return geo;}
+N.forEach(n=>{if(n.custom)return;
+  const geo=geom(shape(n.poly));
+  n.grp=new THREE.Group();n.grp.matrixAutoUpdate=false;
+  n.grp.add(new THREE.Mesh(geo,outMat),new THREE.Mesh(geo,inMat),new THREE.LineSegments(new THREE.EdgesGeometry(geo),edgeMat));
+  (n.parent?byId[n.parent].grp:shift).add(n.grp);
+  if(n.h){const p1=V(...n.h[0]),d=V(...n.h[1]).sub(p1).normalize();
+    const cc=n.poly.reduce((s,[x,y])=>s.add(V(x,y)),new THREE.Vector3()).divideScalar(n.poly.length).sub(p1);
+    if(d.x*cc.y-d.y*cc.x>0)d.negate();n.p1=p1;n.axis=d;}
+});
+// flexible lock tab: a strip mesh in the closing flap's frame, bent along lamPath
+const LK=byId.lock,lkX=[246.99,363.01],lkY0=88.7;
+const mk=document.createElement('canvas');mk.width=PW*2;mk.height=PH*2;{const m=mk.getContext('2d');m.fillStyle='#000';m.fillRect(0,0,mk.width,mk.height);m.scale(2,2);m.beginPath();LK.poly.forEach(([x,y],i)=>i?m.lineTo(x,y):m.moveTo(x,y));m.closePath();m.fillStyle='#fff';m.fill();}
+const mkT=new THREE.CanvasTexture(mk);
+const lamOut=new THREE.MeshStandardMaterial({map:tex,alphaMap:mkT,alphaTest:.5,side:THREE.FrontSide,roughness:.85});
+const lamIn=new THREE.MeshStandardMaterial({color:0xc49a62,alphaMap:mkT,alphaTest:.5,side:THREE.BackSide,roughness:.95});
+const lamGeo=new THREE.BufferGeometry(),lp=new Float32Array((LN+1)*2*3),luv=new Float32Array((LN+1)*2*2),lix=[];
+for(let r=0;r<=LN;r++)for(let c2=0;c2<2;c2++){const i=r*2+c2,yd=lkY0-30.05*r/LN;luv[i*2]=lkX[c2]/PW;luv[i*2+1]=1-yd/PH;}
+for(let r=0;r<LN;r++){const a=r*2,b=a+1,c3=a+2,d=a+3;lix.push(a,c3,b,b,c3,d);}
+lamGeo.setAttribute('position',new THREE.BufferAttribute(lp,3));lamGeo.setAttribute('uv',new THREE.BufferAttribute(luv,2));lamGeo.setIndex(lix);
+const outl=LK.poly,lop=new Float32Array((outl.length+1)*3),lamLineG=new THREE.BufferGeometry();lamLineG.setAttribute('position',new THREE.BufferAttribute(lop,3));
+const lamGrp=new THREE.Group();lamGrp.add(new THREE.Mesh(lamGeo,lamOut),new THREE.Mesh(lamGeo,lamIn),new THREE.Line(lamLineG,edgeMat));byId.tuck.grp.add(lamGrp);
+function poseLam(t){const f=lamPath(t);
+  const P=(x,v)=>{const[dy,dz]=f(Math.max(0,Math.min(30,v)));return[x,-lkY0-dz,dy];};
+  for(let r=0;r<=LN;r++){const v=30*r/LN;for(let c2=0;c2<2;c2++){const q=P(lkX[c2],v);lp.set(q,(r*2+c2)*3);}}
+  lamGeo.attributes.position.needsUpdate=true;lamGeo.computeVertexNormals();
+  outl.concat([outl[0]]).forEach(([x,y],i)=>lop.set(P(x,lkY0-y),i*3));lamLineG.attributes.position.needsUpdate=true;}
+// waste: board minus cut outline, plus the four slot slivers
+const wsh=shape(BOARD);wsh.holes.push(new THREE.Path(c.map(([x,y])=>new THREE.Vector2(x,-y))));
+const waste=new THREE.Group();waste.add(new THREE.Mesh(geom(wsh),wOut),new THREE.Mesh(geom(wsh),wIn));shift.add(waste);
+const sliv=new THREE.Group();SLIV.forEach(p=>{const ge=geom(shape(p));sliv.add(new THREE.Mesh(ge,wOut),new THREE.Mesh(ge,wIn));});shift.add(sliv);
+const cutLines=new THREE.Group();[c,...SLIV,G.U,G.arc].forEach(p=>{const pts=p.map(([x,y])=>new THREE.Vector3(x,-y,.4));if(p===c||SLIV.includes(p))pts.push(pts[0]);cutLines.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts),cutMat));});
+[[[245.99,587.84],[275.99,587.84]],[[334,587.84],[364.01,587.84]],[[274.99,87.65],[297,87.65]],[[313,87.65],[335,87.65]]].forEach(p=>cutLines.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(p.map(([x,y])=>new THREE.Vector3(x,-y,.4))),cutMat)));
+shift.add(cutLines);
+const M4=()=>new THREE.Matrix4();
+function pose(t){
+  outer.rotation.z=Math.PI*stage(t,.24,.30);
+  N.forEach(n=>{if(!n.h)return;const[a,o]=n.fn?n.fn(t):kf(n.k,t);
+    n.grp.matrix.makeTranslation(n.p1.x,n.p1.y,0).multiply(M4().makeRotationAxis(n.axis,THREE.MathUtils.degToRad(a))).multiply(M4().makeTranslation(-n.p1.x,-n.p1.y,o));
+    n.grp.matrixWorldNeedsUpdate=true;});
+  const cutF=clamp((t-.06)/.04),gone=stage(t,.14,.24);
+  cutMat.opacity=t<.06?0:t<.14?.35+.65*Math.abs(Math.sin((t-.06)*60)):1-gone;cutLines.visible=t>=.06&&t<.24;
+  waste.position.set(0,0,gone*40);waste.scale.setScalar(1+gone*.15);waste.position.x=-305*gone*.15;waste.position.y=489.6*gone*.15;
+  sliv.position.set(0,0,-gone*30);
+  wOut.opacity=wIn.opacity=1-clamp((t-.17)/.07);waste.visible=sliv.visible=t<.24;
+  poseLam(t);
+  scene.updateMatrixWorld(true);
+  const s=stepAt(t);hud.textContent=`${s+1}. ${ST[s][2]}`;desc.textContent=ST[s][3];
+  stepsEl.querySelectorAll('button').forEach((b,i)=>b.classList.toggle('on',i===s));
+}
+pose(1);
+const q=new THREE.Quaternion();
+N.forEach(n=>{if(!n.up)return;n.grp.getWorldQuaternion(q);
+  const u=new THREE.Vector3(...n.up).applyQuaternion(q.clone().invert());n.rot=Math.atan2(u.x,u.y);
+  const nrm=new THREE.Vector3(0,0,1).applyQuaternion(q);
+  if(n.side){n.name=nrm.x>0?'LATERAL DREAPTA':'LATERAL STÂNGA';n.sub='Peretele lateral exterior. Se rulează peste muchia de sus.';}
+  if(n.kind==='in')n.name='PERETE INTERIOR '+(nrm.x>0?'STÂNGA':'DREAPTA');});
+const bb=p=>{const xs=p.map(a=>a[0]),ys=p.map(a=>a[1]);return[Math.min(...xs),Math.min(...ys),Math.max(...xs),Math.max(...ys)]};
+const path=(p,close=true)=>{g.beginPath();p.forEach(([x,y],i)=>i?g.lineTo(x,y):g.moveTo(x,y));if(close)g.closePath();};
+function drawMap(){
+  g.setTransform(1,0,0,1,0,0);g.fillStyle='#f4efe6';g.fillRect(0,0,cv.width,cv.height);g.save();g.scale(S,S);
+  path(BOARD);g.fillStyle='#fbf8f2';g.fill();
+  g.save();path(G.bleed);g.clip();
+  g.lineJoin='round';N.forEach(n=>{path(n.poly);g.strokeStyle=n.col;g.lineWidth=12;g.stroke();});
+  N.forEach(n=>{path(n.poly);g.fillStyle=n.col;g.fill();
+    if(n.kind==='hid'&&n.id!=='tA'||n.kind==='part'&&!n.nohatch){g.save();g.clip();g.strokeStyle='#0000001a';g.lineWidth=1.2;for(let k=-700;k<700;k+=6){g.beginPath();g.moveTo(k,0);g.lineTo(k+700,700);g.stroke();}g.restore();}});
+  // grey veil over waste inside the bleed
+  g.beginPath();G.bleed.forEach(([x,y],i)=>i?g.lineTo(x,y):g.moveTo(x,y));g.closePath();c.slice().reverse().forEach(([x,y],i)=>i?g.lineTo(x,y):g.moveTo(x,y));g.closePath();
+  g.fillStyle='rgba(120,110,98,.38)';g.fill('evenodd');
+  g.restore();
+  N.forEach(n=>{path(n.poly);g.lineWidth=.35;g.strokeStyle='#2b241d';g.stroke();});
+  if(showLines){
+    path(G.bleed);g.strokeStyle='#2fa84f';g.lineWidth=.7;g.stroke();
+    g.strokeStyle='#1e2d5b';g.lineWidth=.6;path(c);g.stroke();SLIV.forEach(p=>{path(p);g.fillStyle='#8a8176';g.fill();g.stroke();});path(G.U,false);g.stroke();path(G.arc);g.stroke();
+    g.setLineDash([3,2]);g.strokeStyle='#d8322b';g.lineWidth=.7;N.forEach(n=>{if(!n.h)return;path(n.h,false);g.stroke();});g.setLineDash([]);
+  }
+  N.forEach(n=>{if(!n.name)return;const[x1,y1,x2,y2]=bb(n.poly),cx=(x1+x2)/2,cy=(y1+y2)/2;
+    g.save();g.translate(n.id==='front'?cx+70:cx,n.id==='front'?(y1+y2)/2:cy);g.rotate(n.rot||0);g.fillStyle='#1b1814';g.textAlign='center';g.textBaseline='middle';
+    const vert=Math.abs(Math.sin(n.rot||0))>.5,w=(vert?y2-y1:x2-x1)*(n.id==='front'?.45:1),h=vert?x2-x1:y2-y1;
+    const big=Math.min(h*.2,w/(n.name.length*.62),16);
+    g.font=`800 ${big}px Archivo, sans-serif`;g.fillText(n.name,0,n.up?-big*.15:0);
+    if(n.up){g.font=`600 ${big*.55}px Archivo, sans-serif`;g.fillText('▲ SUSUL GRAFICII',0,-big*1.1);
+      g.fillStyle='#4a4038';g.fillText(`${Math.round(vert?y2-y1:x2-x1)} × ${Math.round(h)} mm`,0,big*.8);}
+    g.restore();});
+  g.restore();tex.needsUpdate=true;document.getElementById('flat').src=cv.toDataURL('image/png');
+}
+function legend(){const order=['lid','tuck','front','back','soL','soR','base','siL','siR','dL'];
+  document.getElementById('legend').innerHTML=order.map(id=>{const n=byId[id],[x1,y1,x2,y2]=bb(n.poly);
+    return `<li><span class="sw" style="background:${n.col}"></span><span><b>${n.name}</b><small>${n.sub||''}</small></span><span class="dim">${Math.round(x2-x1)} × ${Math.round(y2-y1)}</span></li>`}).join('')+
+    `<li><span class="sw" style="background:#d7d2ca"></span><span><b>Urechi, urechile clapetei, lamela, limba</b><small>Ascunse în pereți sau în interior. Ajunge o culoare plină.</small></span><span class="dim"></span></li>`;}
+document.fonts.ready.then(()=>{drawMap();legend();});drawMap();legend();
+const views={top:[0,1180,170],persp:[400,330,480],front:[0,150,640],back:[0,170,-640],side:[640,160,60],under:[120,-580,260]};
+let tw=null;function goView(k){tw={from:cam.position.clone(),to:new THREE.Vector3(...views[k]),t:0};}
+document.querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>goView(b.dataset.v));
+cam.position.set(...views.top);
+const sl=document.getElementById('t'),pb=document.getElementById('play');let playing=false,lastStep=-1;
+const setT=v=>{sl.value=v;pose(v/1000);};
+sl.oninput=()=>{playing=false;pb.textContent='▶ Redă';pose(sl.value/1000)};
+pb.onclick=()=>{if(playing){playing=false;pb.textContent='▶ Redă';return;}
+  if(+sl.value>=1000)setT(0);playing=true;lastStep=-1;pb.textContent='❚❚ Pauză';};
+stepsEl.onclick=e=>{const b=e.target.closest('button');if(!b)return;const s=ST[+b.dataset.s];playing=false;pb.textContent='▶ Redă';
+  setT(Math.round(Math.min(1,s[1]-.001)*1000));goView(s[4]);};
+const mL=document.getElementById('mLabels');
+mL.onclick=()=>{useArt=false;outMat.map=wOut.map=lamOut.map=tex;outMat.needsUpdate=wOut.needsUpdate=lamOut.needsUpdate=true;mL.classList.add('on');};
+document.getElementById('art').onchange=e=>{const f=e.target.files[0];if(!f)return;const img=new Image();
+  img.onload=()=>{artTex=new THREE.Texture(img);artTex.needsUpdate=true;artTex.anisotropy=8;useArt=true;outMat.map=wOut.map=lamOut.map=artTex;outMat.needsUpdate=wOut.needsUpdate=lamOut.needsUpdate=true;mL.classList.remove('on');};img.src=URL.createObjectURL(f);};
+const mLi=document.getElementById('mLines');
+mLi.onclick=()=>{showLines=!showLines;mLi.classList.toggle('on',showLines);mLi.textContent='Linii ștanță: '+(showLines?'vizibile':'ascunse');drawMap();};
+const mI=document.getElementById('mInside');let kraft=true;
+mI.onclick=()=>{kraft=!kraft;const col=kraft?0xc49a62:0xf3f0ea;inMat.color.set(col);wIn.color.set(col);lamIn.color.set(col);mI.textContent='Interior: '+(kraft?'kraft':'alb');};
+function size(){const w=host.clientWidth,h=host.clientHeight;R.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();}
+new ResizeObserver(size).observe(host);size();
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+setT(0);
+(function loop(){requestAnimationFrame(loop);
+  if(playing){let v=+sl.value+(reduce?1000:2.2);if(v>=1000){v=1000;playing=false;pb.textContent='▶ Redă';}setT(v);
+    const s=stepAt(v/1000);if(s!==lastStep){if(lastStep<0||ST[s][4]!==ST[lastStep][4])goView(ST[s][4]);lastStep=s;}}
+  if(tw){tw.t=Math.min(1,tw.t+.04);cam.position.lerpVectors(tw.from,tw.to,ease(tw.t));if(tw.t>=1)tw=null;}
+  ctr.update();R.render(scene,cam);})();
+}
+}
+</script>
+</body>
+</html>
