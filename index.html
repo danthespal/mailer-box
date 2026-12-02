@@ -94,12 +94,12 @@ ul.tips{margin:0;padding-left:20px}ul.tips li{margin:6px 0}
   <div class="card">
     <h2>Cum se închide (închizătoarea de siguranță)</h2>
     <ul class="tips">
-      <li>Înainte de capac, <b>limba</b> din mijlocul feței (58 × 30 mm) se pliază la 90° în sus și stă în fereastra de 58 mm a feței.</li>
+      <li><b>Limba</b> din mijlocul feței (58 × 30 mm) rămâne culcată, ieșind prin fereastra feței, până la ultimul pas.</li>
       <li>Clapetele antipraf și urechile clapetei de închidere se pliază înainte să închizi capacul.</li>
       <li>Clapeta de închidere coboară <b>prin fața</b> peretelui FAȚĂ. Urechile ei intră prin fanta de circa 0,5 mm dintre peretele lateral și FAȚĂ, în golul dintre peretele lateral exterior și cel interior.</li>
-      <li>Lamela de 116 mm se îndoaie și intră prin <b>fanta de 118 mm</b> de la baza feței. Limba se ridică puțin ca lamela să treacă pe sub ea.</li>
-      <li>Limba coboară peste lamelă, iar partea ridicată a limbii rămâne în <b>golul de 60 mm</b> dintre clapetă și lamelă, în spatele clapetei. Lamela rămâne prinsă sub limbă, așa că nu mai poate ieși, iar capacul nu se poate ridica.</li>
-      <li class="note">Toate cotele se potrivesc: balamaua urechilor e chiar în fanta de lângă FAȚĂ, fereastra are lățimea limbii, lamela de 116 mm intră în fanta de 118 mm, iar limba de 58 mm trece prin golul de 60 mm. Singurul pas în care cartonul trebuie să se îndoaie e intrarea lamelei.</li>
+      <li>Lamela de 116 mm se îndoaie și intră prin <b>fanta de 118 mm</b> de la baza feței, pe fundul cutiei.</li>
+      <li>La final, limba intră de jos prin <b>golul de 60 mm</b> de la baza clapetei și urcă în spatele ei, în fereastra feței. Limba ține clapeta lipită de FAȚĂ, iar lamela nu mai poate ieși. Ca să deschizi, tragi întâi limba în jos, afară din gol.</li>
+      <li class="note">Cotele se potrivesc: balamaua urechilor e chiar în fanta de lângă FAȚĂ, lamela de 116 mm intră în fanta de 118 mm, iar limba de 58 mm trece prin golul de 60 mm. Cartonul trebuie să se îndoaie la intrarea lamelei și la intrarea limbii, pentru că ambele trec prin goluri de circa 1 mm.</li>
     </ul>
   </div>
 </div>
@@ -109,7 +109,7 @@ ul.tips{margin:0;padding-left:20px}ul.tips li{margin:6px 0}
     <ul class="tips">
       <li><b>Fața văzută de client e clapeta de închidere, nu panoul FAȚĂ.</b> Clapeta acoperă FAȚĂ complet, iar FAȚĂ se vede doar la deschidere, ca o a doua „surpriză”.</li>
       <li><b>Capacul, fundul și clapeta de închidere sunt cu susul în jos pe machetă.</b> Rotește grafica lor cu 180°, la fel și pentru FAȚĂ. Așa fundul se citește drept când răstorni cutia văzută din față.</li>
-      <li><b>Limba de blocare stă în interior, în spatele clapetei.</b> Nu se vede pe cutia închisă, dar apare când deschizi cutia. Pe machetă ocupă zona de 58 × 30 mm de jos de la mijlocul feței, plus 58 × 30 mm din fund.</li>
+      <li><b>Limba de blocare stă în spatele clapetei de închidere, deci nu se vede pe cutia închisă.</b> Se vede doar în timpul închiderii, când iese din fereastra feței. Pe machetă e zona de 58 × 30 mm de jos de la mijlocul feței.</li>
       <li><b>Cele două laterale sunt rotite cu 90°.</b> Susul lor este spre exterior, spre marginile colii.</li>
       <li><b>Pereții interiori se imprimă pe aceeași față ca exteriorul.</b> Se rulează spre interior, deci sunt locul ideal pentru un mesaj „în interior” fără tipar față-verso.</li>
       <li>Ține textele importante la circa 5 mm de biguri și tăieturi. Prelungește culoarea de fundal până la linia verde de bleed.</li>
@@ -134,22 +134,21 @@ const ST=[
  [.06,.14,'Ștanțare','Cuțitele taie pe linia albastră și presează bigurile pe liniile roșii. Fanta de la baza feței, limba din fund și golul dintre clapetă și lamelă se taie acum.','top'],
  [.14,.24,'Scoaterea deșeului','Rama exterioară, inelul de bleed, golurile dintre clapete și cele 4 fâșii de 1 × 39 mm din fund cad. Tot ce era imprimat acolo se pierde.','top'],
  [.24,.30,'Întoarcerea colii','Coala se întoarce cu fața imprimată în jos, ca exteriorul să rămână în afară.','persp'],
- [.30,.37,'Fața și spatele','Se ridică peretele FAȚĂ și cel din spate. Limba din mijlocul feței rămâne culcată și iese prin fereastra de 58 × 30 mm.','persp'],
+ [.30,.37,'Fața și spatele','Se ridică peretele FAȚĂ și cel din spate. Limba din mijlocul feței rămâne culcată, ieșind prin fereastra de 58 × 30 mm, până la final.','persp'],
  [.37,.43,'Urechile','Cele 4 urechi ale feței și spatelui se pliază spre interior.','persp'],
  [.43,.50,'Lateralele','Se ridică pereții laterali exteriori, peste urechi.','persp'],
  [.50,.58,'Rularea','Pereții interiori se rulează peste muchia de sus și coboară în interior. Urechiușele lor intră în cele 4 fante din fund, iar urechile rămân prinse între cele două straturi.','persp'],
- [.58,.63,'Limba se ridică','Limba din mijlocul feței se pliază la 90° în sus și stă în fereastra de 58 × 30 mm a feței.','front'],
- [.63,.67,'Clapetele','Se pliază clapetele antipraf și urechile clapetei de închidere, cât capacul e încă deschis.','persp'],
+ [.58,.67,'Clapetele','Cât capacul e încă deschis, se pliază clapetele antipraf și urechile clapetei de închidere, iar lamela se curbează ușor.','persp'],
  [.67,.77,'Închiderea capacului','Capacul coboară. Clapetele antipraf intră în cutie, lângă pereții interiori. Clapeta de închidere rămâne deocamdată întinsă în față.','persp'],
  [.77,.83,'Clapeta de închidere','Clapeta coboară prin fața peretelui FAȚĂ. Urechile ei se rotesc odată cu ea și intră prin fanta îngustă dintre perete lateral și FAȚĂ, în golul dintre peretele lateral exterior și cel interior.','persp'],
- [.83,.91,'Lamela','Limba se ridică puțin, iar lamela se îndoaie și intră prin fanta de 118 mm de la baza feței, apoi alunecă pe fundul cutiei. Aici cartonul trebuie să se îndoaie: o lamelă rigidă de 30 mm n-ar trece printr-o fantă de 1 mm.','front'],
- [.91,.97,'Blocarea','Limba coboară peste lamelă. Partea ridicată a limbii rămâne în golul dintre clapeta de închidere și lamelă, în spatele clapetei, iar lamela rămâne prinsă sub limbă.','front'],
- [.97,1.001,'Gata','Cutia închisă. În față se vede doar clapeta de închidere.','persp']
+ [.83,.89,'Lamela','Lamela intră prin fanta de 118 mm de la baza feței și alunecă pe fundul cutiei. Aici cartonul trebuie să se îndoaie: o lamelă rigidă de 30 mm n-ar trece printr-o fantă de 1 mm.','front'],
+ [.89,.97,'Limba de blocare','La final, limba din mijlocul feței coboară, se curbează și intră de jos prin golul de 60 mm de la baza clapetei de închidere, apoi urcă în spatele clapetei, în fereastra feței. Cartonul se îndoaie și aici, ca la lamelă.','front'],
+ [.97,1.001,'Gata','Cutia închisă. În față se vede doar clapeta de închidere. Limba de blocare stă în spatele ei.','persp']
 ];
 const N=[
  {id:'base',poly:[[160.12,392.45],[449.88,392.45],[449.88,431.14],[448.88,431.14],[448.88,470.14],[449.88,470.14],[449.88,509.15],[448.88,509.15],[448.88,548.16],[449.88,548.16],[449.88,586.84],[364.01,586.84],[364.01,587.84],[334,587.84],[334,556.8],[276,556.8],[275.99,587.84],[245.99,587.84],[245.99,586.84],[160.12,586.84],[160.12,548.16],[161.12,548.16],[161.12,509.15],[160.12,509.15],[160.12,470.14],[161.12,470.14],[161.12,431.14],[160.12,431.14]],kind:'out',name:'FUND',up:[0,0,1],col:'#b9c2cf',sub:'Exteriorul bazei. Ca și capacul, e cu susul în jos pe machetă, ca să se citească drept când răstorni cutia văzută din față.'},
- {id:'tA',parent:'base',poly:rect(276,556.8,334,586.84),h:[[276,556.8],[334,556.8]],fn:t=>[aTh(t),-1.2*stage(t,.91,.97)],kind:'hid',col:'#b9c2cf'},
- {id:'tB',parent:'tA',poly:[[275.99,586.84],[334,586.84],...G.U.slice().reverse()],h:[[276,586.84],[334,586.84]],fn:t=>[90*stage(t,.58,.63),-.8*stage(t,.58,.63)],kind:'front',col:'#f4a38c'},
+ {id:'tA',parent:'base',poly:rect(276,556.8,334,586.84),h:[[276,556.8],[334,556.8]],fn:t=>[0,0],kind:'hid',col:'#b9c2cf'},
+ {id:'tB',parent:'tA',custom:1,poly:[[275.99,586.84],[334,586.84],...G.U.slice().reverse()],kind:'front',col:'#f4a38c'},
  {id:'front',parent:'base',poly:[[160.27,586.84],[245.99,586.84],[245.99,587.84],...G.U,[364.01,587.84],[364.01,586.84],...C(124,138),[449.38,641.05],[160.61,641.05],...C(146,158)],h:[[160.27,586.84],[449.73,586.84]],k:[[.30,0,0],[.37,90,0]],kind:'part',nohatch:1,name:'FAȚĂ',up:[0,1,0],col:'#f4a38c',sub:'Acoperită de clapeta de închidere. Se vede doar cu capacul deschis.'},
  {id:'back',parent:'base',poly:[...C(84,91),...C(102,109),...C(174,182),...C(192,200)],h:[[160.12,392.45],[449.88,392.45]],k:[[.30,0,0],[.37,90,0]],kind:'out',name:'SPATE',up:[0,1,0],col:'#9cc3f5',sub:'Tot aici e și balamaua capacului.'},
  {id:'feL',parent:'front',poly:[...C(143,146),[160.61,641.05]],h:[[160.6,587.3],[160.6,641.05]],k:[[.37,0,0],[.43,90,-1]],kind:'hid',name:'Ureche',col:'#d7d2ca'},
@@ -163,7 +162,7 @@ const N=[
  {id:'lid',parent:'back',poly:rect(161.12,143,448.88,337.74),h:[[161.12,337.74],[448.88,337.74]],k:[[.67,0,0],[.77,90,.3]],kind:'out',name:'CAPAC (SUS)',up:[0,0,-1],col:'#ffd27a',sub:'Fața principală. Prinsă în balama la spate.'},
  {id:'dL',parent:'lid',poly:C(200,235),h:[[161.12,143],[161.12,337.74]],k:[[.63,0,0],[.67,90,-3.5]],kind:'part',name:'Clapetă antipraf',col:'#e6e0d6',sub:'Intră în interior, lângă pereți. Se vede doar cu capacul deschis.'},
  {id:'dR',parent:'lid',poly:C(46,83),h:[[448.88,143],[448.88,337.74]],k:[[.63,0,0],[.67,90,-3.5]],kind:'part',name:'Clapetă antipraf',col:'#e6e0d6'},
- {id:'tuck',parent:'lid',poly:[[160.97,88.3],[246.99,88.3],[246.99,88.7],[274.99,88.7],[274.99,87.65],[335,87.65],[335,88.7],[363.01,88.7],[363.01,88.3],[449.03,88.3],[449.53,88.8],[449.53,142.36],[448.88,143],[161.12,143],[160.47,142.36],[160.47,88.8]],h:[[161.12,143],[448.88,143]],k:[[.77,0,0],[.83,90,1.2]],kind:'out',name:'CLAPETĂ DE ÎNCHIDERE',up:[0,1,0],col:'#f6b26b',sub:'Vine peste FAȚĂ, deci e fața pe care o vede clientul când cutia e închisă.'},
+ {id:'tuck',parent:'lid',poly:[[160.97,88.3],[246.99,88.3],[246.99,88.7],[363.01,88.7],[363.01,88.3],[449.03,88.3],[449.53,88.8],[449.53,142.36],[448.88,143],[161.12,143],[160.47,142.36],[160.47,88.8]],h:[[161.12,143],[448.88,143]],k:[[.77,0,0],[.83,90,1.2]],kind:'out',name:'CLAPETĂ DE ÎNCHIDERE',up:[0,1,0],col:'#f6b26b',sub:'Vine peste FAȚĂ, deci e fața pe care o vede clientul când cutia e închisă.'},
  {id:'teL',parent:'tuck',poly:[...C(243,259),c[0]],h:[[160.47,88.8],[160.47,142.36]],k:[[.63,0,0],[.67,90,0]],kind:'hid',col:'#d7d2ca'},
  {id:'teR',parent:'tuck',poly:C(23,40),h:[[449.53,88.8],[449.53,142.36]],k:[[.63,0,0],[.67,90,0]],kind:'hid',col:'#d7d2ca'},
  {id:'lock',parent:'tuck',custom:1,poly:[...C(2,21),[363.01,88.7],[246.99,88.7]],kind:'hid',name:'Lamelă',col:'#d7d2ca'}
@@ -190,12 +189,21 @@ function solveK(al,T,ga,ell){if(plen(bzPts(ctl(al,T,ga,0),60))>=ell)return 0;let
 function resample(p,ell){const cum=[0];for(let i=1;i<p.length;i++)cum.push(cum[i-1]+Math.hypot(p[i][0]-p[i-1][0],p[i][1]-p[i-1][1]));const tot=cum[cum.length-1]||1;
   return v=>{const s=Math.min(v,ell)*tot/ell;let j=0;while(j<p.length-2&&cum[j+1]<s)j++;const f=Math.min(1,(s-cum[j])/Math.max(1e-9,cum[j+1]-cum[j]));return[p[j][0]+(p[j+1][0]-p[j][0])*f,p[j][1]+(p[j+1][1]-p[j][1])*f];};}
 function lamPath(t){
-  if(t<.83)return v=>[0,-v];
-  if(t<.86){const s=stage(t,.83,.86),al=(-90+150*s)*D2R,ga=(-90-90*s)*D2R;
+  if(t<.63)return v=>[0,-v];
+  if(t<.67){const s=stage(t,.63,.67),al=(-90+150*s)*D2R,ga=(-90-90*s)*D2R;
     const T=[2*s*(1-s)*28+s*s*LE[0],(1-s)*(1-s)*-30+2*s*(1-s)*-12+s*s*LE[1]];
     const P=bzPts(ctl(al,T,ga,solveK(al,T,ga,30)),120);return resample(P,30);}
-  const L=28.4*stage(t,.86,.91),ell=30-L,k=solveK(60*D2R,LE,Math.PI,ell),f=resample(bzPts(ctl(60*D2R,LE,Math.PI,k),120),ell);
+  const L=28.4*stage(t,.83,.89),ell=30-L,k=solveK(60*D2R,LE,Math.PI,ell),f=resample(bzPts(ctl(60*D2R,LE,Math.PI,k),120),ell);
   return v=>v<=ell?f(v):[LE[0]-(v-ell),LE[1]];}
+const BG=[0.8,0.55];
+function bPath(t){ // tongue tip strip, relative to its fold at the bottom of FAȚĂ (dy forward, dz up)
+  if(t<.89)return v=>[v,0];
+  if(t<.91){const th=-90*stage(t,.89,.91)*D2R;return v=>[v*Math.cos(th),v*Math.sin(th)];}
+  if(t<.94){const s=stage(t,.91,.94),al=(-90+10*s)*D2R,ga=(-90+210*s)*D2R;
+    const T=[2*s*(1-s)*20+s*s*BG[0],(1-s)*(1-s)*-30+2*s*(1-s)*-20+s*s*BG[1]];
+    return resample(bzPts(ctl(al,T,ga,solveK(al,T,ga,30)),120),30);}
+  const L=29*stage(t,.94,.97),ell=30-L,al=-80*D2R,ga=120*D2R,f=resample(bzPts(ctl(al,BG,ga,solveK(al,BG,ga,ell)),120),ell);
+  return v=>v<=ell?f(v):[BG[0],BG[1]+(v-ell)];}
 function kf(k,t){ // keyframes [t,angle,off] -> [angle,off]
   if(!k)return[0,0];if(t<=k[0][0])return[k[0][1],k[0][2]];
   for(let i=1;i<k.length;i++)if(t<=k[i][0]){const a=k[i-1],b=k[i],f=ease((t-a[0])/(b[0]-a[0]));return[a[1]+(b[1]-a[1])*f,a[2]+(b[2]-a[2])*f];}
@@ -235,23 +243,29 @@ N.forEach(n=>{if(n.custom)return;
     const cc=n.poly.reduce((s,[x,y])=>s.add(V(x,y)),new THREE.Vector3()).divideScalar(n.poly.length).sub(p1);
     if(d.x*cc.y-d.y*cc.x>0)d.negate();n.p1=p1;n.axis=d;}
 });
-// flexible lock tab: a strip mesh in the closing flap's frame, bent along lamPath
-const LK=byId.lock,lkX=[246.99,363.01],lkY0=88.7;
-const mk=document.createElement('canvas');mk.width=PW*2;mk.height=PH*2;{const m=mk.getContext('2d');m.fillStyle='#000';m.fillRect(0,0,mk.width,mk.height);m.scale(2,2);m.beginPath();LK.poly.forEach(([x,y],i)=>i?m.lineTo(x,y):m.moveTo(x,y));m.closePath();m.fillStyle='#fff';m.fill();}
+// flexible strips (lock tab, tongue tip): meshes bent along a path, cut to shape with an alpha mask
+const mk=document.createElement('canvas');mk.width=PW*2;mk.height=PH*2;{const m=mk.getContext('2d');m.fillStyle='#000';m.fillRect(0,0,mk.width,mk.height);m.scale(2,2);m.fillStyle='#fff';
+  [byId.lock.poly,byId.tB.poly].forEach(p=>{m.beginPath();p.forEach(([x,y],i)=>i?m.lineTo(x,y):m.moveTo(x,y));m.closePath();m.fill();});
+  m.fillStyle='#000';m.fillRect(274.99,87.65,60.01,1.2);}
 const mkT=new THREE.CanvasTexture(mk);
 const lamOut=new THREE.MeshStandardMaterial({map:tex,alphaMap:mkT,alphaTest:.5,side:THREE.FrontSide,roughness:.85});
 const lamIn=new THREE.MeshStandardMaterial({color:0xc49a62,alphaMap:mkT,alphaTest:.5,side:THREE.BackSide,roughness:.95});
-const lamGeo=new THREE.BufferGeometry(),lp=new Float32Array((LN+1)*2*3),luv=new Float32Array((LN+1)*2*2),lix=[];
-for(let r=0;r<=LN;r++)for(let c2=0;c2<2;c2++){const i=r*2+c2,yd=lkY0-30.05*r/LN;luv[i*2]=lkX[c2]/PW;luv[i*2+1]=1-yd/PH;}
-for(let r=0;r<LN;r++){const a=r*2,b=a+1,c3=a+2,d=a+3;lix.push(a,c3,b,b,c3,d);}
-lamGeo.setAttribute('position',new THREE.BufferAttribute(lp,3));lamGeo.setAttribute('uv',new THREE.BufferAttribute(luv,2));lamGeo.setIndex(lix);
-const outl=LK.poly,lop=new Float32Array((outl.length+1)*3),lamLineG=new THREE.BufferGeometry();lamLineG.setAttribute('position',new THREE.BufferAttribute(lop,3));
-const lamGrp=new THREE.Group();lamGrp.add(new THREE.Mesh(lamGeo,lamOut),new THREE.Mesh(lamGeo,lamIn),new THREE.Line(lamLineG,edgeMat));byId.tuck.grp.add(lamGrp);
-function poseLam(t){const f=lamPath(t);
-  const P=(x,v)=>{const[dy,dz]=f(Math.max(0,Math.min(30,v)));return[x,-lkY0-dz,dy];};
-  for(let r=0;r<=LN;r++){const v=30*r/LN;for(let c2=0;c2<2;c2++){const q=P(lkX[c2],v);lp.set(q,(r*2+c2)*3);}}
-  lamGeo.attributes.position.needsUpdate=true;lamGeo.computeVertexNormals();
-  outl.concat([outl[0]]).forEach(([x,y],i)=>lop.set(P(x,lkY0-y),i*3));lamLineG.attributes.position.needsUpdate=true;}
+function makeStrip(o){const n=60,pos=new Float32Array((n+1)*6),uv=new Float32Array((n+1)*4),ix=[];
+  for(let r=0;r<=n;r++)for(let c2=0;c2<2;c2++){const i=r*2+c2,yd=o.yd(o.len*r/n);uv[i*2]=o.xs[c2]/PW;uv[i*2+1]=1-yd/PH;}
+  for(let r=0;r<n;r++){const a=r*2;ix.push(a,a+2,a+1,a+1,a+2,a+3);}
+  const geo=new THREE.BufferGeometry();geo.setAttribute('position',new THREE.BufferAttribute(pos,3));geo.setAttribute('uv',new THREE.BufferAttribute(uv,2));geo.setIndex(ix);
+  const ol=o.poly,lp=new Float32Array((ol.length+1)*3),lg=new THREE.BufferGeometry();lg.setAttribute('position',new THREE.BufferAttribute(lp,3));
+  const grp=new THREE.Group();grp.add(new THREE.Mesh(geo,lamOut),new THREE.Mesh(geo,lamIn),new THREE.Line(lg,edgeMat));o.parent.add(grp);
+  o.pose=t=>{const f=o.path(t),P=(x,v)=>{const[dy,dz]=f(Math.max(0,Math.min(o.len,v)));return o.loc(x,dy,dz);};
+    for(let r=0;r<=n;r++){const v=o.len*r/n;for(let c2=0;c2<2;c2++)pos.set(P(o.xs[c2],v),(r*2+c2)*3);}
+    geo.attributes.position.needsUpdate=true;geo.computeVertexNormals();
+    ol.concat([ol[0]]).forEach(([x,y],i)=>lp.set(P(x,o.v(y)),i*3));lg.attributes.position.needsUpdate=true;};
+  return o;}
+const strips=[
+ makeStrip({poly:byId.lock.poly,xs:[246.99,363.01],len:30.05,yd:v=>88.7-v,v:y=>88.7-y,loc:(x,dy,dz)=>[x,-88.7-dz,dy],path:lamPath,parent:byId.tuck.grp}),
+ makeStrip({poly:byId.tB.poly,xs:[275.99,334],len:30,yd:v=>586.84+v,v:y=>y-586.84,loc:(x,dy,dz)=>[x,-586.84-dy,-dz],path:bPath,parent:byId.tA.grp})];
+const lamGrp=strips[0];
+function poseLam(t){strips.forEach(o=>o.pose(t));}
 // waste: board minus cut outline, plus the four slot slivers
 const wsh=shape(BOARD);wsh.holes.push(new THREE.Path(c.map(([x,y])=>new THREE.Vector2(x,-y))));
 const waste=new THREE.Group();waste.add(new THREE.Mesh(geom(wsh),wOut),new THREE.Mesh(geom(wsh),wIn));shift.add(waste);
