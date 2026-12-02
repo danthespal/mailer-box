@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cutie 290 × 195 × 55 mm</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;800&subset=latin-ext&display=swap" rel="stylesheet">
+<style>
+/* VOICE: practical packaging studio, calm and exact
+   IDEA: a printer's proof sheet beside a folded sample box
+   PICTURE: the live 3D sheet going through print, die-cut, stripping and folding
+   COLOUR and TYPE: corrugated kraft ground, ink black, one red crease accent; Archivo
+   LAYOUT: stage with a step panel beside it, then faces, print map and notes in clear sections */
+:root{color-scheme:light dark;--bg:light-dark(#efe7da,#1d1a16);--card:light-dark(#fbf7f0,#2a2520);--ink:light-dark(#1b1814,#efe7da);--mute:light-dark(#6b6157,#b3a796);--line:light-dark(#d9cdbb,#3d362e);--red:#d8322b;--soft:light-dark(#f4ece0,#332d26)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Archivo,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+.wrap{max-width:1280px;margin:auto;padding:0 max(4vw,16px)}
+.top{display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding:16px 0 4px}
+.back{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 14px;border-radius:10px;border:1px solid var(--line);background:var(--card);text-decoration:none;font-weight:600}
+.back:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.others{display:flex;gap:8px;flex-wrap:wrap;margin-left:auto}
+.others a{font-size:14px;padding:8px 12px;border-radius:999px;border:1px solid var(--line);text-decoration:none;white-space:nowrap}
+.others a[aria-current]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+h1{font-size:clamp(28px,4vw,44px);line-height:1.05;margin:14px 0 6px;font-weight:800;text-wrap:balance}
+h2{font-size:22px;margin:0 0 10px}
+p.lead{margin:0 0 14px;color:var(--mute);max-width:72ch}
+.facts{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px;padding:0;list-style:none}
+.facts li{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:6px 12px;font-size:14px}
+.facts b{font-size:16px;margin-left:4px;white-space:nowrap}
+.main{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:18px;align-items:start}
+@media(max-width:900px){.main{grid-template-columns:minmax(0,1fr)}}
+.stage{position:relative;height:min(66vh,600px);min-height:340px;background:radial-gradient(circle at 50% 35%,light-dark(#fffaf2,#332d26),light-dark(#e2d6c4,#16130f));border-radius:14px;overflow:hidden;border:1px solid var(--line)}
+.stage canvas{display:block;width:100%;height:100%}
+.views{position:absolute;right:10px;top:10px;display:flex;flex-wrap:wrap;gap:4px;justify-content:flex-end;max-width:calc(100% - 20px)}
+.views button{min-height:36px;font-size:13px;padding:0 10px;background:color-mix(in srgb,var(--card) 88%,transparent)}
+.scrub{display:flex;gap:10px;align-items:center;margin:10px 0}
+.scrub input{flex:1;accent-color:var(--red);height:44px}
+button,label.btn{font:600 15px Archivo,sans-serif;min-height:44px;padding:0 16px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px}
+button:focus-visible,label.btn:focus-within,input:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+button.on{background:var(--ink);color:var(--bg)}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:12px;max-height:min(66vh,600px);min-height:340px}
+@media(max-width:900px){.panel{max-height:none;min-height:0}}
+.count{font-size:13px;color:var(--mute);font-weight:600}
+.cur{font-size:24px;font-weight:800;line-height:1.15;margin:0}
+#desc{margin:0;font-size:15px;min-height:5.5em}
+.nav{display:grid;grid-template-columns:1fr 1.3fr 1fr;gap:8px}
+.nav button{padding:0 8px}
+#play{background:var(--red);color:#fff;border-color:var(--red)}
+.list{list-style:none;margin:0;padding:0;overflow:auto;flex:1;border-top:1px solid var(--line);padding-top:8px}
+@media(max-width:900px){.list{max-height:none}}
+.list button{width:100%;justify-content:flex-start;min-height:38px;border:0;background:transparent;font-weight:500;font-size:14px;padding:0 8px;text-align:left}
+.list button b{display:inline-grid;place-items:center;min-width:24px;height:24px;border-radius:50%;background:var(--soft);font-size:12px;margin-right:6px}
+.list button.on{background:var(--soft);color:var(--ink);font-weight:700}
+.list button.on b{background:var(--red);color:#fff}
+.list button.done b{background:var(--ink);color:var(--bg)}
+.tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:14px 0 0}
+.note{font-size:13px;color:var(--mute)}
+.secnav{display:flex;gap:8px;overflow-x:auto;padding:22px 0 6px;margin:0;list-style:none}
+.secnav a{flex:none;white-space:nowrap;padding:8px 14px;border-radius:999px;border:1px solid var(--line);background:var(--card);text-decoration:none;font-size:14px;font-weight:600}
+section{padding:18px 0}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px;align-items:start}
+@media(max-width:820px){.grid{grid-template-columns:minmax(0,1fr)}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px}
+.legend{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.legend li{display:grid;grid-template-columns:22px minmax(0,1fr) auto;gap:10px;align-items:start;font-size:15px}
+.sw{width:22px;height:22px;border-radius:5px;border:1px solid #0003;margin-top:2px}
+.dim{color:var(--mute);white-space:nowrap;font-size:14px}
+.legend small{display:block;color:var(--mute);font-size:13px}
+#flat{width:100%;height:auto;border-radius:10px;border:1px solid var(--line);background:#fff}
+.keys{display:flex;flex-wrap:wrap;gap:6px 16px;margin:10px 0 0;font-size:14px}
+.keys span{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+.keys i{display:inline-block;width:22px;height:0;border-top:3px solid}
+ol.how,ul.tips{margin:0;padding-left:22px}ol.how li,ul.tips li{margin:8px 0}
+html{scroll-padding-top:16px}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav class="top" aria-label="Navigare">
+    <a class="back" href="index.html">← Toate cutiile</a>
+    <div class="others" id="others"></div>
+  </nav>
+  <h1>Cutie 290 × 195 × 55 mm</h1>
+  <p class="lead">Simularea arată tot drumul: tipar, ștanțare, îndepărtarea deșeului și fiecare pliere până la închizătoarea de siguranță. Fiecare față imprimabilă are o culoare, un nume și o săgeată ▲ care arată susul graficii.</p>
+  <ul class="facts" id="facts"></ul>
+  <div class="main">
+    <div>
+      <div class="stage" id="stage">
+        <div class="views" role="group" aria-label="Unghi de vedere"><button data-v="top">Sus</button><button data-v="persp">3D</button><button data-v="front">Față</button><button data-v="back">Spate</button><button data-v="side">Lateral</button><button data-v="under">Dedesubt</button></div>
+      </div>
+      <div class="scrub"><input type="range" id="t" min="0" max="1000" value="0" aria-label="Progresul procesului"></div>
+    </div>
+    <aside class="panel" aria-label="Pașii asamblării">
+      <div class="count" id="count">Pasul 1</div>
+      <p class="cur" id="cur">Tipar</p>
+      <p id="desc" aria-live="polite"></p>
+      <div class="nav"><button id="prev" aria-label="Pasul anterior">◀ Înapoi</button><button id="play">▶ Redă</button><button id="next" aria-label="Pasul următor">Înainte ▶</button></div>
+      <ol class="list" id="steps"></ol>
+    </aside>
+  </div>
+  <div class="tools">
+    <button id="mLabels" class="on">Etichete fețe</button>
+    <label class="btn">Încarcă grafica mea<input type="file" id="art" accept="image/*" hidden></label>
+    <button id="mLines" class="on">Linii ștanță: vizibile</button>
+    <button id="mInside">Interior: kraft</button>
+  </div>
+  <p class="note">Grafica încărcată trebuie să acopere toată pagina PDF (610 × 700 mm), aliniată cu macheta. Rămâne doar în browserul tău.</p>
+  <ul class="secnav">
+    <li><a href="#fete">Fețele</a></li><li><a href="#harta">Harta de print</a></li><li><a href="#stantare">Ce cade la ștanțare</a></li><li><a href="#inchidere">Cum se închide</a></li><li><a href="#grafica">Cum pui grafica</a></li>
+  </ul>
+  <section id="fete" class="grid">
+    <div class="card"><h2>Fețele și ce devin</h2><ul class="legend" id="legend"></ul></div>
+    <div class="card" id="harta"><h2>Harta de print desfășurată</h2>
+      <img id="flat" alt="Macheta cu fiecare față etichetată, liniile de bleed, tăiere și big, și o săgeată care arată susul">
+      <div class="keys"><span><i style="border-color:#2fa84f"></i>Bleed (limita tiparului)</span><span><i style="border-color:#1e2d5b"></i>Tăiere</span><span><i style="border-color:#d8322b;border-top-style:dashed"></i>Big (pliere)</span><span><i style="border-color:#9a9184;border-top-width:8px;opacity:.5"></i>Deșeu</span></div>
+      <p class="note">Văzută dinspre fața imprimată (exterioară), ca în PDF.</p>
+    </div>
+  </section>
+  <section class="grid">
+    <div class="card" id="stantare"><h2>Ce cade la ștanțare</h2><ul class="tips" id="waste"></ul></div>
+    <div class="card" id="inchidere"><h2>Cum se închide</h2><ol class="how" id="how"></ol></div>
+  </section>
+  <section id="grafica"><div class="card"><h2>Cum pui corect grafica</h2><ul class="tips" id="tips"></ul></div></section>
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+<script>
+{
+const G={"W":610.0,"H":700.0,"faces":{"lid":[[161.12,143.01],[161.12,337.74],[448.88,337.74],[448.88,143.01]],"tuck":[[160.47,88.8],[160.47,142.36],[160.6,142.37],[160.72,142.41],[160.83,142.47],[160.93,142.55],[161.01,142.65],[161.07,142.76],[161.11,142.88],[161.12,143.01],[448.88,143.01],[449.01,143.01],[449.04,142.87],[449.09,142.73],[449.17,142.61],[449.27,142.51],[449.39,142.42],[449.53,142.36],[449.53,88.8],[449.43,88.7],[312.9,88.7],[312.84,89.26],[312.37,90.77],[311.63,92.13],[310.66,93.31],[309.47,94.29],[308.11,95.02],[306.61,95.49],[305.0,95.65],[303.39,95.49],[301.88,95.02],[300.53,94.29],[299.34,93.31],[298.36,92.13],[297.63,90.77],[297.16,89.26],[297.1,88.7],[160.57,88.7]],"lock":[[363.01,88.3],[363.01,71.65],[362.75,69.03],[361.99,66.59],[360.79,64.38],[359.2,62.46],[357.28,60.87],[355.07,59.67],[352.63,58.91],[350.01,58.65],[259.99,58.65],[257.37,58.91],[254.93,59.67],[252.72,60.87],[250.8,62.46],[249.21,64.38],[248.01,66.59],[247.25,69.03],[246.99,71.65],[246.99,88.3],[246.99,88.65],[274.99,88.65],[274.99,87.65],[297.0,87.65],[313.0,87.65],[335.0,87.65],[335.0,88.65],[363.01,88.65]],"teL":[[160.47,88.8],[150.8,89.65],[141.78,92.07],[133.63,95.9],[126.52,100.97],[120.66,107.12],[116.24,114.18],[113.44,121.98],[112.46,130.36],[112.71,132.78],[113.41,135.03],[114.51,137.07],[115.98,138.85],[117.75,140.31],[119.79,141.42],[122.05,142.12],[124.46,142.36],[160.47,142.36]],"teR":[[449.53,142.36],[485.53,142.36],[487.95,142.12],[490.21,141.42],[492.24,140.31],[494.02,138.85],[495.49,137.07],[496.59,135.03],[497.29,132.78],[497.54,130.36],[496.56,121.98],[493.76,114.18],[489.34,107.12],[483.47,100.97],[476.37,95.9],[468.21,92.07],[459.2,89.65],[449.53,88.8]],"dL":[[161.12,143.01],[161.11,143.13],[161.09,143.24],[161.04,143.34],[160.99,143.44],[160.91,143.53],[160.83,143.61],[160.73,143.67],[160.63,143.72],[116.98,159.6],[114.86,160.57],[112.94,161.83],[111.25,163.35],[109.82,165.09],[108.67,167.04],[107.82,169.14],[107.29,171.37],[107.11,173.7],[107.11,307.91],[107.3,310.27],[107.84,312.54],[108.72,314.66],[109.9,316.62],[111.37,318.38],[113.09,319.9],[115.06,321.15],[117.23,322.1],[160.62,337.04],[160.72,337.08],[160.82,337.15],[160.91,337.22],[160.98,337.31],[161.04,337.41],[161.08,337.51],[161.11,337.63],[161.12,337.74]],"dR":[[448.88,337.74],[448.89,337.63],[448.91,337.51],[448.96,337.41],[449.02,337.31],[449.09,337.22],[449.18,337.15],[449.27,337.08],[449.38,337.04],[492.77,322.1],[494.94,321.15],[496.9,319.9],[498.63,318.38],[500.1,316.62],[501.28,314.66],[502.16,312.54],[502.7,310.27],[502.89,307.91],[502.89,173.7],[502.71,171.37],[502.18,169.14],[501.33,167.04],[500.17,165.09],[498.74,163.35],[497.06,161.83],[495.14,160.57],[493.02,159.6],[449.37,143.72],[449.31,143.68],[449.26,143.64],[449.21,143.59],[449.17,143.54],[449.13,143.49],[449.1,143.43],[449.07,143.37],[449.05,143.31],[449.01,143.16],[449.01,143.01],[448.88,143.01]],"back":[[449.53,338.39],[449.4,338.38],[449.27,338.34],[449.16,338.28],[449.07,338.2],[448.99,338.11],[448.93,338.0],[448.89,337.88],[448.88,337.74],[161.12,337.74],[161.11,337.88],[161.07,338.0],[161.01,338.11],[160.93,338.2],[160.83,338.28],[160.72,338.34],[160.6,338.38],[160.47,338.39],[160.47,392.1],[160.47,392.45],[449.53,392.45],[449.53,392.17],[449.53,392.06]],"beL":[[160.47,338.39],[82.46,338.39],[82.46,390.45],[158.47,390.45],[160.33,391.82],[160.36,391.85],[160.39,391.88],[160.41,391.91],[160.43,391.95],[160.46,392.02],[160.47,392.1]],"beR":[[449.53,392.06],[449.54,392.02],[449.56,391.95],[449.58,391.91],[449.61,391.88],[449.64,391.85],[449.67,391.82],[451.53,390.45],[527.54,390.45],[527.54,338.39],[449.53,338.39]],"base":[[449.88,392.45],[449.81,392.45],[449.53,392.45],[160.47,392.45],[160.19,392.45],[160.12,392.45],[160.12,431.14],[161.12,431.14],[161.12,470.14],[160.12,470.14],[160.12,509.15],[161.12,509.15],[161.12,548.16],[160.12,548.16],[160.12,586.84],[160.27,586.84],[160.34,586.84],[160.62,586.84],[245.99,586.84],[245.99,587.84],[275.99,587.84],[275.99,586.84],[275.99,556.83],[334.0,556.83],[334.0,586.84],[334.0,587.84],[364.01,587.84],[364.01,586.84],[449.38,586.84],[449.66,586.84],[449.73,586.84],[449.88,586.84],[449.88,548.16],[448.88,548.16],[448.88,509.15],[449.88,509.15],[449.88,470.14],[448.88,470.14],[448.88,431.14],[449.88,431.14]],"tA":[[334.0,586.84],[334.0,556.83],[275.99,556.83],[275.99,586.84]],"tB":[[334.0,587.84],[334.0,586.84],[275.99,586.84],[275.99,587.84],[275.99,608.84],[276.16,610.45],[276.62,611.95],[277.36,613.31],[278.34,614.5],[279.52,615.48],[280.88,616.21],[282.38,616.68],[284.0,616.84],[326.0,616.84],[327.62,616.68],[329.12,616.21],[330.48,615.48],[331.66,614.5],[332.64,613.31],[333.38,611.95],[333.84,610.45],[334.0,608.84]],"front":[[449.38,587.19],[449.38,587.12],[449.38,586.84],[364.01,586.84],[364.01,587.84],[334.0,587.84],[334.0,608.84],[333.84,610.45],[333.38,611.95],[332.64,613.31],[331.66,614.5],[330.48,615.48],[329.12,616.21],[327.62,616.68],[326.0,616.84],[284.0,616.84],[282.38,616.68],[280.88,616.21],[279.52,615.48],[278.34,614.5],[277.36,613.31],[276.62,611.95],[276.16,610.45],[275.99,608.84],[275.99,587.84],[245.99,587.84],[245.99,586.84],[160.62,586.84],[160.62,587.23],[160.62,641.05],[449.38,641.05]],"feL":[[160.62,587.23],[160.6,587.31],[160.58,587.34],[160.54,587.41],[160.51,587.44],[160.48,587.47],[158.62,588.84],[82.61,588.84],[82.61,641.05],[160.62,641.05]],"feR":[[449.38,641.05],[527.39,641.05],[527.39,588.84],[451.38,588.84],[449.52,587.47],[449.49,587.44],[449.46,587.41],[449.43,587.38],[449.41,587.34],[449.39,587.27],[449.38,587.19]],"soL":[[159.67,586.84],[160.12,586.84],[160.12,548.16],[161.12,548.16],[161.12,509.15],[160.12,509.15],[160.12,470.14],[161.12,470.14],[161.12,431.14],[160.12,431.14],[160.12,392.45],[159.52,392.45],[105.41,392.45],[105.41,586.84]],"soR":[[450.48,392.45],[449.88,392.45],[449.88,431.14],[448.88,431.14],[448.88,470.14],[449.88,470.14],[449.88,509.15],[448.88,509.15],[448.88,548.16],[449.88,548.16],[449.88,586.84],[450.48,586.84],[504.59,586.84],[504.59,392.45]],"siL":[[105.41,392.45],[104.41,392.85],[51.45,392.85],[51.45,431.14],[49.2,431.39],[49.2,469.89],[51.45,470.14],[51.45,509.15],[49.2,509.4],[49.2,547.9],[51.45,548.16],[51.45,586.44],[104.41,586.44],[105.41,586.84]],"siR":[[504.59,586.84],[505.59,586.44],[558.55,586.44],[558.55,548.16],[560.8,547.9],[560.8,509.4],[558.55,509.15],[558.55,470.14],[560.8,469.89],[560.8,431.39],[558.55,431.14],[558.55,392.85],[505.59,392.85],[504.59,392.45]]},"hinges":{"tA":[[276,556.8],[334,556.8]],"front":[[160.12,586.84],[449.88,586.84]],"back":[[160.12,392.45],[449.88,392.45]],"feL":[[160.6,586.84],[160.6,641.05]],"feR":[[449.4,586.84],[449.4,641.05]],"beL":[[160.47,337.74],[160.47,392.45]],"beR":[[449.53,337.74],[449.53,392.45]],"soL":[[160.12,392.45],[160.12,586.84]],"soR":[[449.88,392.45],[449.88,586.84]],"siL":[[105.41,392.45],[105.41,586.84]],"siR":[[504.59000000000003,392.45],[504.59000000000003,586.84]],"lid":[[161.12,337.74],[448.88,337.74]],"dL":[[161.12,143.0],[161.12,337.74]],"dR":[[448.88,143.0],[448.88,337.74]],"tuck":[[161.12,143.0],[448.88,143.0]],"teL":[[160.47,88.7],[160.47,143.0]],"teR":[[449.53,88.7],[449.53,143.0]]},"slivers":[[[313.0,87.65],[297.0,87.65],[297.16,89.26],[297.63,90.77],[298.36,92.13],[299.34,93.31],[300.53,94.29],[301.88,95.02],[303.39,95.49],[305.0,95.65],[306.61,95.49],[308.11,95.02],[309.47,94.29],[310.66,93.31],[311.63,92.13],[312.37,90.77],[312.84,89.26]]],"cut":[[160.47,88.8],[160.97,88.3],[246.99,88.3],[246.99,71.65],[247.25,69.03],[248.01,66.59],[249.21,64.38],[250.8,62.46],[252.72,60.87],[254.93,59.67],[257.37,58.91],[259.99,58.65],[350.01,58.65],[352.63,58.91],[355.07,59.67],[357.28,60.87],[359.2,62.46],[360.79,64.38],[361.99,66.59],[362.75,69.03],[363.01,71.65],[363.01,88.3],[449.03,88.3],[449.53,88.8],[459.2,89.65],[468.21,92.07],[476.37,95.9],[483.47,100.97],[489.34,107.12],[493.76,114.18],[496.56,121.98],[497.54,130.36],[497.29,132.78],[496.59,135.03],[495.49,137.07],[494.02,138.85],[492.24,140.31],[490.21,141.42],[487.95,142.12],[485.53,142.36],[449.53,142.36],[449.39,142.42],[449.27,142.51],[449.17,142.61],[449.09,142.73],[449.04,142.87],[449.01,143.01],[449.01,143.16],[449.05,143.31],[449.07,143.37],[449.1,143.43],[449.13,143.49],[449.17,143.54],[449.21,143.59],[449.26,143.64],[449.31,143.68],[449.37,143.72],[493.02,159.6],[495.14,160.57],[497.06,161.83],[498.74,163.35],[500.17,165.09],[501.33,167.04],[502.18,169.14],[502.71,171.37],[502.89,173.7],[502.89,307.91],[502.7,310.27],[502.16,312.54],[501.28,314.66],[500.1,316.62],[498.63,318.38],[496.9,319.9],[494.94,321.15],[492.77,322.1],[449.38,337.04],[449.27,337.08],[449.18,337.15],[449.09,337.22],[449.02,337.31],[448.96,337.41],[448.91,337.51],[448.89,337.63],[448.88,337.74],[448.89,337.88],[448.93,338.0],[448.99,338.11],[449.07,338.2],[449.16,338.28],[449.27,338.34],[449.4,338.38],[449.53,338.39],[527.54,338.39],[527.54,390.45],[451.53,390.45],[449.67,391.82],[449.64,391.85],[449.61,391.88],[449.58,391.91],[449.56,391.95],[449.54,392.02],[449.53,392.06],[449.53,392.17],[449.55,392.24],[449.59,392.3],[449.63,392.35],[449.68,392.39],[449.74,392.43],[449.81,392.45],[449.88,392.45],[504.59,392.45],[505.59,392.85],[558.55,392.85],[558.55,431.14],[560.8,431.39],[560.8,469.89],[558.55,470.14],[558.55,509.15],[560.8,509.4],[560.8,547.9],[558.55,548.16],[558.55,586.44],[505.59,586.44],[504.59,586.84],[449.73,586.84],[449.66,586.84],[449.59,586.86],[449.53,586.9],[449.48,586.94],[449.44,586.99],[449.4,587.05],[449.38,587.12],[449.38,587.19],[449.39,587.27],[449.41,587.34],[449.43,587.38],[449.46,587.41],[449.49,587.44],[449.52,587.47],[451.38,588.84],[527.39,588.84],[527.39,641.05],[449.38,641.05],[82.61,641.05],[82.61,588.84],[158.62,588.84],[160.48,587.47],[160.51,587.44],[160.54,587.41],[160.58,587.34],[160.6,587.31],[160.62,587.23],[160.61,587.12],[160.59,587.05],[160.56,586.99],[160.52,586.94],[160.47,586.9],[160.41,586.86],[160.34,586.84],[160.27,586.84],[105.41,586.84],[104.41,586.44],[51.45,586.44],[51.45,548.16],[49.2,547.9],[49.2,509.4],[51.45,509.15],[51.45,470.14],[49.2,469.89],[49.2,431.39],[51.45,431.14],[51.45,392.85],[104.41,392.85],[105.41,392.45],[160.12,392.45],[160.19,392.45],[160.26,392.43],[160.32,392.39],[160.37,392.35],[160.41,392.3],[160.44,392.24],[160.46,392.17],[160.47,392.1],[160.46,392.02],[160.43,391.95],[160.41,391.91],[160.39,391.88],[160.36,391.85],[160.33,391.82],[158.47,390.45],[82.46,390.45],[82.46,338.39],[160.47,338.39],[160.6,338.38],[160.72,338.34],[160.83,338.28],[160.93,338.2],[161.01,338.11],[161.07,338.0],[161.11,337.88],[161.12,337.74],[161.11,337.63],[161.08,337.51],[161.04,337.41],[160.98,337.31],[160.91,337.22],[160.82,337.15],[160.72,337.08],[160.62,337.04],[117.23,322.1],[115.06,321.15],[113.09,319.9],[111.37,318.38],[109.9,316.62],[108.72,314.66],[107.84,312.54],[107.3,310.27],[107.11,307.91],[107.11,173.7],[107.29,171.37],[107.82,169.14],[108.67,167.04],[109.82,165.09],[111.25,163.35],[112.94,161.83],[114.86,160.57],[116.98,159.6],[160.63,143.72],[160.73,143.67],[160.83,143.61],[160.91,143.53],[160.99,143.44],[161.04,143.34],[161.09,143.24],[161.11,143.13],[161.12,143.01],[161.11,142.88],[161.07,142.76],[161.01,142.65],[160.93,142.55],[160.83,142.47],[160.72,142.41],[160.6,142.37],[160.47,142.36],[124.46,142.36],[122.05,142.12],[119.79,141.42],[117.75,140.31],[115.98,138.85],[114.51,137.07],[113.41,135.03],[112.71,132.78],[112.46,130.36],[113.44,121.98],[116.24,114.18],[120.66,107.12],[126.52,100.97],[133.63,95.9],[141.78,92.07],[150.8,89.65],[160.47,88.8]],"bleed":[[124.46,147.36],[135.99,147.36],[115.27,154.9],[113.83,155.49],[112.45,156.17],[111.15,156.94],[109.92,157.81],[108.77,158.77],[107.68,159.83],[106.67,160.98],[105.73,162.23],[104.88,163.54],[104.15,164.88],[103.52,166.26],[103.01,167.68],[102.62,169.13],[102.34,170.62],[102.17,172.14],[102.11,173.7],[102.11,307.91],[102.17,309.49],[102.34,311.04],[102.63,312.55],[103.04,314.02],[103.56,315.45],[104.2,316.85],[104.96,318.21],[105.83,319.53],[106.79,320.78],[107.83,321.94],[108.95,323.0],[110.13,323.96],[111.39,324.82],[112.72,325.59],[114.12,326.25],[115.6,326.83],[134.68,333.39],[77.46,333.39],[77.46,387.85],[46.45,387.85],[46.45,426.66],[44.2,426.91],[44.2,474.37],[46.45,474.62],[46.45,504.67],[44.2,504.92],[44.2,552.38],[46.45,552.63],[46.45,591.44],[77.61,591.44],[77.61,646.05],[532.39,646.05],[532.39,591.44],[563.55,591.44],[563.55,552.63],[565.8,552.38],[565.8,504.92],[563.55,504.67],[563.55,474.62],[565.8,474.37],[565.8,426.91],[563.55,426.66],[563.55,387.85],[532.54,387.85],[532.54,333.39],[475.32,333.39],[494.4,326.83],[495.87,326.25],[497.28,325.59],[498.61,324.82],[499.87,323.96],[501.05,323.0],[502.16,321.94],[503.2,320.78],[504.17,319.53],[505.04,318.21],[505.8,316.85],[506.44,315.45],[506.96,314.02],[507.37,312.55],[507.66,311.04],[507.83,309.49],[507.89,307.91],[507.89,173.7],[507.83,172.14],[507.66,170.62],[507.38,169.13],[506.98,167.68],[506.47,166.26],[505.85,164.88],[505.12,163.54],[504.27,162.23],[503.33,160.98],[502.32,159.83],[501.23,158.77],[500.08,157.81],[498.85,156.94],[497.55,156.17],[496.17,155.49],[494.73,154.9],[474.01,147.36],[485.53,147.36],[487.26,147.28],[488.93,147.05],[490.53,146.66],[492.06,146.12],[493.53,145.42],[494.94,144.56],[496.28,143.55],[497.56,142.38],[498.72,141.1],[499.74,139.76],[500.59,138.36],[501.29,136.89],[501.84,135.35],[502.23,133.75],[502.46,132.09],[502.54,130.36],[502.29,125.58],[501.55,120.97],[500.32,116.56],[498.59,112.32],[496.37,108.26],[493.66,104.39],[490.45,100.7],[486.75,97.19],[482.98,94.2],[479.03,91.58],[474.91,89.34],[470.61,87.48],[466.13,86.0],[461.47,84.9],[456.64,84.18],[451.63,83.83],[451.1,83.3],[368.01,83.3],[368.01,71.65],[367.93,69.82],[367.68,68.06],[367.27,66.36],[366.69,64.74],[365.95,63.18],[365.05,61.69],[363.97,60.27],[362.74,58.92],[361.39,57.68],[359.96,56.61],[358.48,55.71],[356.92,54.96],[355.29,54.39],[353.6,53.98],[351.84,53.73],[350.01,53.65],[259.99,53.65],[258.16,53.73],[256.4,53.98],[254.7,54.39],[253.08,54.96],[251.52,55.71],[250.03,56.61],[248.61,57.68],[247.26,58.92],[246.02,60.27],[244.95,61.69],[244.05,63.18],[243.31,64.74],[242.73,66.36],[242.32,68.06],[242.07,69.82],[241.99,71.65],[241.99,83.3],[158.9,83.3],[158.37,83.83],[153.36,84.18],[148.52,84.9],[143.87,86.0],[139.39,87.48],[135.09,89.34],[130.96,91.58],[127.02,94.2],[123.25,97.19],[119.55,100.7],[116.34,104.39],[113.63,108.26],[111.41,112.32],[109.68,116.56],[108.45,120.97],[107.71,125.58],[107.46,130.36],[107.54,132.09],[107.77,133.75],[108.16,135.35],[108.71,136.89],[109.41,138.36],[110.26,139.76],[111.27,141.1],[112.44,142.38],[113.72,143.55],[115.06,144.56],[116.47,145.42],[117.94,146.12],[119.47,146.66],[121.07,147.05],[122.74,147.28],[124.46,147.36]],"small":[[[363.01,88.3],[363.01,89.0]],[[246.99,88.3],[246.99,89.0]],[[334.0,556.48],[334.0,587.84]],[[275.99,556.48],[275.99,587.84]],[[297.0,87.65],[313.0,87.65],[312.84,89.26],[312.37,90.77],[311.63,92.13],[310.66,93.31],[309.47,94.29],[308.11,95.02],[306.61,95.49],[305.0,95.65],[303.39,95.49],[301.88,95.02],[300.53,94.29],[299.34,93.31],[298.36,92.13],[297.63,90.77],[297.16,89.26],[297.0,87.65]],[[275.99,587.84],[275.99,608.84],[276.16,610.45],[276.62,611.95],[277.36,613.31],[278.34,614.5],[279.52,615.48],[280.88,616.21],[282.38,616.68],[284.0,616.84],[326.0,616.84],[327.62,616.68],[329.12,616.21],[330.48,615.48],[331.66,614.5],[332.64,613.31],[333.38,611.95],[333.84,610.45],[334.0,608.84],[334.0,587.84]],[[313.0,87.65],[335.0,87.65],[335.0,89.0]],[[297.0,87.65],[274.99,87.65],[274.99,89.0]],[[334.0,587.84],[364.01,587.84],[364.01,586.49]],[[275.99,587.84],[245.99,587.84],[245.99,586.49]],[[160.12,470.14],[161.12,470.14],[161.12,431.14],[160.12,431.14]],[[449.88,470.14],[448.88,470.14],[448.88,431.14],[449.88,431.14]],[[160.12,548.16],[161.12,548.16],[161.12,509.15],[160.12,509.15]],[[449.88,548.16],[448.88,548.16],[448.88,509.15],[449.88,509.15]]],"folds":[[[160.12,586.84],[160.12,548.16]],[[160.12,509.15],[160.12,470.14]],[[160.12,431.14],[160.12,392.45]],[[449.88,392.45],[449.88,431.14]],[[449.88,470.14],[449.88,509.15]],[[449.88,548.16],[449.88,586.84]],[[161.12,337.74],[161.12,143.01]],[[161.12,143.01],[448.88,143.01]],[[448.88,143.01],[448.88,337.74]],[[448.88,337.74],[161.12,337.74]],[[160.47,142.36],[160.47,88.8]],[[246.99,88.65],[274.99,88.65]],[[335.0,88.65],[363.01,88.65]],[[449.53,88.8],[449.53,142.36]],[[160.47,392.1],[160.47,338.39]],[[449.53,338.39],[449.53,392.1]],[[449.88,392.45],[160.12,392.45]],[[449.38,587.19],[449.38,641.05]],[[160.62,641.05],[160.62,587.19]],[[160.27,586.84],[245.99,586.84]],[[364.01,586.84],[449.88,586.84]],[[275.99,586.84],[334.0,586.84]],[[275.99,556.83],[334.0,556.83]],[[105.41,586.84],[105.41,392.45]],[[504.59,392.45],[504.59,586.84]]],"prm":{"xL":160.12,"xR":449.88,"xRL":105.41,"yB":392.45,"yF":586.84,"lidX0":161.12,"lidY0":143.0,"lidY1":337.74,"lockY":88.7,"teX":160.47,"teY0":88.8,"teY1":142.36,"feX":160.6,"feY1":641.05,"t0":276,"t1":334,"yA":556.8,"Bl":30,"slit":[245.99,364.01],"gap":[274.99,335]},"Ld":30.05,"lockX":[246.99,363.01],"m":{"hb":54.71,"db":194.39,"dl":194.74,"ov":0.35,"lt":54.3,"Bl":30,"tw":58,"slit":118.0,"gap":60.0,"lockW":116.0,"Ld":30,"hf":54.2,"W":289.8,"slots":4,"slotH":8.0,"slotLen":39.0,"discW":16.0,"discH":8.0},"board":[34.2,43.6,575.8,656.0]}, META={"dims": "290 × 195 × 55", "file": "cutie-290x195x55.html"}, BOXES=[{"dims": "290 × 195 × 55", "file": "cutie-290x195x55.html"}, {"dims": "215 × 145 × 55", "file": "cutie-215x145x55.html"}, {"dims": "197 × 120 × 86", "file": "cutie-197x120x86.html"}];
+const p=G.prm,m=G.m,PW=G.W,PH=G.H,S=4,c=G.cut,F=G.faces,H=G.hinges;
+const r1=x=>Math.round(x*10)/10,fmt=x=>String(r1(x)).replace('.',',');
+const BOARD=[[G.board[0],G.board[1]],[G.board[2],G.board[1]],[G.board[2],G.board[3]],[G.board[0],G.board[3]]];
+// ---- texts (Romanian) built from this box's measurements
+const tw=fmt(m.tw),bl=fmt(m.Bl),lw=fmt(m.lockW),sl=fmt(m.slit),gp=fmt(m.gap),ld=fmt(m.Ld);
+const slotTxt=`${m.slots} ${m.slots===1?'fantă':'fante'} de ${fmt(m.slotLen)} mm`;
+document.getElementById('others').innerHTML=BOXES.map(b=>`<a href="${b.file}"${b.file===META.file?' aria-current="page"':''}>${b.dims}</a>`).join('');
+document.getElementById('facts').innerHTML=[['Dimensiuni',META.dims+' mm'],['Coală',`${Math.round(PW)} × ${Math.round(PH)} mm`],['Lamelă',`${lw} × ${ld} mm`],['Limbă de blocare',`${tw} × ${bl} mm`],['Fante în fund',`${m.slots}`]].map(([a,b])=>`<li>${a}<b>${b}</b></li>`).join('');
+const ST=[
+ [0,.06,'Tipar','Coala de carton este imprimată până la linia verde de bleed. Liniile de ștanță sunt arătate doar ca ghid.','top'],
+ [.06,.14,'Ștanțare',`Cuțitele taie pe linia albastră și presează bigurile pe liniile roșii. Se taie și fanta de ${sl} mm de la baza feței, limba de blocare, golul de ${gp} mm din clapeta de închidere și ${slotTxt} de la marginea fundului.`,'top'],
+ [.14,.24,'Scoaterea deșeului','Rama exterioară, inelul de bleed, golurile dintre clapete și gaura semicirculară pentru deget cad. Tot ce era imprimat acolo se pierde.','top'],
+ [.24,.30,'Întoarcerea colii','Coala se întoarce cu fața imprimată în jos, ca exteriorul să rămână în afară.','persp'],
+ [.30,.37,'Fața și spatele',`Se ridică peretele FAȚĂ și cel din spate. Limba din mijlocul feței rămâne culcată, ieșind prin fereastra de ${tw} × ${bl} mm, până la final.`,'persp'],
+ [.37,.43,'Urechile','Cele 4 urechi ale feței și spatelui se pliază spre interior.','persp'],
+ [.43,.50,'Lateralele','Se ridică pereții laterali exteriori, peste urechi. Fantele de la marginea fundului se deschid acum.','persp'],
+ [.50,.58,'Rularea','Pereții interiori se rulează peste muchia de sus și coboară în interior. Urechiușele lor intră în fantele din fund, iar urechile rămân prinse între cele două straturi.','persp'],
+ [.58,.67,'Clapetele','Cât capacul e încă deschis, se pliază clapetele antipraf și urechile clapetei de închidere, iar lamela se curbează ușor.','persp'],
+ [.67,.77,'Închiderea capacului','Capacul coboară. Clapetele antipraf intră în cutie, lângă pereții interiori. Clapeta de închidere rămâne deocamdată întinsă în față.','persp'],
+ [.77,.83,'Clapeta de închidere','Clapeta coboară prin fața peretelui FAȚĂ. Urechile ei se rotesc odată cu ea și intră prin fanta îngustă dintre peretele lateral și FAȚĂ, în golul dintre peretele lateral exterior și cel interior.','persp'],
+ [.83,.89,'Lamela',`Lamela de ${lw} mm intră prin fanta de ${sl} mm de la baza feței și alunecă pe fundul cutiei. Cartonul trebuie să se îndoaie: o lamelă rigidă n-ar trece printr-o fantă de 1 mm.`,'front'],
+ [.89,.97,'Limba de blocare',`Limba din mijlocul feței coboară, se curbează și intră de jos prin golul de ${gp} mm de la baza clapetei de închidere, apoi urcă în spatele clapetei, în fereastra feței.`,'front'],
+ [.97,1.001,'Gata','Cutia închisă. În față se vede doar clapeta de închidere. Limba de blocare stă în spatele ei.','persp']
+];
+document.getElementById('waste').innerHTML=[
+ `<b>Tot ce e în afara liniei albastre se pierde.</b> Inelul de bleed are 5 mm de jur împrejur: acolo culoarea de fundal trebuie să continue, dar nimic important nu rămâne pe cutie.`,
+ `<b>Golurile dintre clapete sunt deșeu.</b> Între urechi, clapetele antipraf, lateralele și clapeta de închidere sunt decupaje și colțuri care se aruncă. Textul care trece peste ele se taie.`,
+ `<b>Gaura semicirculară pentru deget</b> (${fmt(m.discW)} × ${fmt(m.discH)} mm), la baza clapetei de închidere, cade și ea.`,
+ `<b>Tăieturile care nu scot material:</b> ${slotTxt} de la marginea fundului (se deschid când ridici lateralele), fanta de ${sl} mm de la baza feței, limba de blocare și golul de ${gp} mm dintre clapetă și lamelă. Grafica de peste ele rămâne, dar se desparte la pliere.`
+].map(x=>`<li>${x}</li>`).join('');
+document.getElementById('how').innerHTML=[
+ `Ridică FAȚĂ și SPATE, pliază cele 4 urechi spre interior, apoi ridică lateralele și rulează-le spre interior până intră urechiușele în fantele din fund.`,
+ `<b>Limba</b> din mijlocul feței (${tw} × ${bl} mm) rămâne culcată, ieșind prin fereastra feței, până la ultimul pas.`,
+ `Cât capacul e deschis, pliază clapetele antipraf și urechile clapetei de închidere.`,
+ `Închide capacul. Clapeta de închidere coboară <b>prin fața</b> peretelui FAȚĂ, iar urechile ei intră prin fanta de circa 0,5 mm dintre peretele lateral și FAȚĂ, în golul peretelui lateral.`,
+ `Lamela de ${lw} mm se îndoaie și intră prin <b>fanta de ${sl} mm</b> de la baza feței, pe fundul cutiei.`,
+ `La final, limba intră de jos prin <b>golul de ${gp} mm</b> de la baza clapetei și urcă în spatele ei. Ține clapeta lipită de FAȚĂ, iar lamela nu mai poate ieși. Ca să deschizi, tragi întâi limba în jos.`,
+ `<span class="note">Cartonul trebuie să se îndoaie la intrarea lamelei și a limbii, pentru că trec prin goluri de circa 1 mm.</span>`
+].map(x=>`<li>${x}</li>`).join('');
+document.getElementById('tips').innerHTML=[
+ `<b>Fața văzută de client e clapeta de închidere, nu panoul FAȚĂ.</b> Clapeta acoperă FAȚĂ complet, iar FAȚĂ se vede doar la deschidere.`,
+ `<b>Capacul, fundul, clapeta de închidere și FAȚĂ sunt cu susul în jos pe machetă.</b> Rotește grafica lor cu 180°. Fundul se citește drept când răstorni cutia văzută din față.`,
+ `<b>Cele două laterale sunt rotite cu 90°.</b> Susul lor este spre exterior, spre marginile colii. SPATE rămâne drept.`,
+ `<b>Pereții interiori se imprimă pe aceeași față ca exteriorul.</b> Se rulează spre interior, deci sunt locul ideal pentru un mesaj „în interior” fără tipar față-verso.`,
+ `<b>Limba de blocare stă în spatele clapetei, deci nu se vede pe cutia închisă.</b> Pe machetă e zona de ${tw} × ${bl} mm de jos de la mijlocul feței.`,
+ `Ține textele importante la circa 5 mm de biguri și tăieturi. Prelungește culoarea de fundal până la linia verde de bleed.`,
+ `Urechile, clapetele antipraf și lamela nu se văd când cutia e închisă, așa că acolo ajunge o culoare plină.`
+].map(x=>`<li>${x}</li>`).join('');
+// ---- panels
+const mir=x=>p.xL+p.xR-x;
+const N=[
+ {id:'base',kind:'out',name:'FUND',up:[0,0,1],col:'#b9c2cf',sub:'Exteriorul bazei. E cu susul în jos pe machetă, ca să se citească drept când răstorni cutia văzută din față.'},
+ {id:'tA',parent:'base',k:null,kind:'hid',col:'#b9c2cf'},
+ {id:'tB',parent:'tA',custom:1,kind:'front',col:'#f4a38c'},
+ {id:'front',parent:'base',k:[[.30,0,0],[.37,90,0]],kind:'part',nohatch:1,name:'FAȚĂ',up:[0,1,0],col:'#f4a38c',sub:'Acoperită de clapeta de închidere. Se vede doar cu capacul deschis.'},
+ {id:'back',parent:'base',k:[[.30,0,0],[.37,90,0]],kind:'out',name:'SPATE',up:[0,1,0],col:'#9cc3f5',sub:'Tot aici e și balamaua capacului.'},
+ {id:'feL',parent:'front',k:[[.37,0,0],[.43,90,-1]],kind:'hid',name:'Ureche',col:'#d7d2ca'},
+ {id:'feR',parent:'front',k:[[.37,0,0],[.43,90,-1]],kind:'hid',name:'Ureche',col:'#d7d2ca'},
+ {id:'beL',parent:'back',k:[[.37,0,0],[.43,90,-1]],kind:'hid',name:'Ureche',col:'#d7d2ca'},
+ {id:'beR',parent:'back',k:[[.37,0,0],[.43,90,-1]],kind:'hid',name:'Ureche',col:'#d7d2ca'},
+ {id:'soL',parent:'base',k:[[.43,0,0],[.50,90,0]],kind:'out',side:1,name:'LATERAL',up:[0,1,0],col:'#a6e3b8'},
+ {id:'soR',parent:'base',k:[[.43,0,0],[.50,90,0]],kind:'out',side:1,name:'LATERAL',up:[0,1,0],col:'#cdb4f5'},
+ {id:'siL',parent:'soL',k:[[.50,0,0],[.58,180,3]],kind:'in',name:'PERETE INTERIOR',up:[0,1,0],col:'#fbd3df',sub:'Se rulează spre interior. Fața imprimată privește în cutie.'},
+ {id:'siR',parent:'soR',k:[[.50,0,0],[.58,180,3]],kind:'in',name:'PERETE INTERIOR',up:[0,1,0],col:'#fbd3df',sub:'Se rulează spre interior. Fața imprimată privește în cutie.'},
+ {id:'lid',parent:'back',k:[[.67,0,0],[.77,90,.3]],kind:'out',name:'CAPAC (SUS)',up:[0,0,-1],col:'#ffd27a',sub:'Fața principală. Prinsă în balama la spate.'},
+ {id:'dL',parent:'lid',k:[[.58,0,0],[.67,90,-3.5]],kind:'part',name:'Clapetă antipraf',col:'#e6e0d6',sub:'Intră în interior, lângă pereți. Se vede doar cu capacul deschis.'},
+ {id:'dR',parent:'lid',k:[[.58,0,0],[.67,90,-3.5]],kind:'part',name:'Clapetă antipraf',col:'#e6e0d6'},
+ {id:'tuck',parent:'lid',k:[[.77,0,0],[.83,90,1.2]],kind:'out',name:'CLAPETĂ DE ÎNCHIDERE',up:[0,1,0],col:'#f6b26b',sub:'Vine peste FAȚĂ, deci e fața pe care o vede clientul când cutia e închisă.'},
+ {id:'teL',parent:'tuck',k:[[.58,0,0],[.67,90,0]],kind:'hid',col:'#d7d2ca'},
+ {id:'teR',parent:'tuck',k:[[.58,0,0],[.67,90,0]],kind:'hid',col:'#d7d2ca'},
+ {id:'lock',parent:'tuck',custom:1,kind:'hid',name:'Lamelă',col:'#d7d2ca'}
+];
+N.forEach(n=>{n.poly=F[n.id];n.h=H[n.id];});
+const byId={};N.forEach(n=>byId[n.id]=n);
+const ease=x=>x<.5?2*x*x:1-(-2*x+2)**2/2;
+const clamp=x=>Math.min(1,Math.max(0,x));
+const stage=(t,a,b)=>ease(clamp((t-a)/(b-a)));
+const D2R=Math.PI/180;
+// ---- bending strips: lock tab and tongue tip (paths checked to stay clear of the walls, flap and floor)
+function bz(P,t){const a=1-t;return[a*a*a*P[0][0]+3*a*a*t*P[1][0]+3*a*t*t*P[2][0]+t*t*t*P[3][0],a*a*a*P[0][1]+3*a*a*t*P[1][1]+3*a*t*t*P[2][1]+t*t*t*P[3][1]];}
+function bzPts(P,n){const o=[];for(let i=0;i<=n;i++)o.push(bz(P,i/n));return o;}
+function plen(q){let L=0;for(let i=1;i<q.length;i++)L+=Math.hypot(q[i][0]-q[i-1][0],q[i][1]-q[i-1][1]);return L;}
+function ctl(al,T,ga,k){return[[0,0],[k*Math.cos(al),k*Math.sin(al)],[T[0]-k*Math.cos(ga),T[1]-k*Math.sin(ga)],T];}
+function solveK(al,T,ga,ell){if(plen(bzPts(ctl(al,T,ga,0),60))>=ell)return 0;let lo=0,hi=200;for(let i=0;i<30;i++){const md=(lo+hi)/2;if(plen(bzPts(ctl(al,T,ga,md),60))<ell)lo=md;else hi=md;}return lo;}
+function resample(q,ell){const cum=[0];for(let i=1;i<q.length;i++)cum.push(cum[i-1]+Math.hypot(q[i][0]-q[i-1][0],q[i][1]-q[i-1][1]));const tot=cum[cum.length-1]||1;
+  return v=>{const s=Math.min(v,ell)*tot/ell;let j=0;while(j<q.length-2&&cum[j+1]<s)j++;const f=Math.min(1,(s-cum[j])/Math.max(1e-9,cum[j+1]-cum[j]));return[q[j][0]+(q[j+1][0]-q[j][0])*f,q[j][1]+(q[j+1][1]-q[j][1])*f];};}
+const Ld=G.Ld,Bl=p.Bl,Rz=m.hb+.3-m.lt,LE=[-(m.ov+1.2),.35-Rz],LMAX=Ld-Math.hypot(LE[0],LE[1])-.05,sc=Ld/30;
+function lamPath(t){
+  if(t<.58)return v=>[0,-v];
+  if(t<.67){const s=stage(t,.58,.67),al=(-90+150*s)*D2R,ga=(-90-90*s)*D2R;
+    const T=[2*s*(1-s)*28*sc+s*s*LE[0],(1-s)*(1-s)*-Ld+2*s*(1-s)*-12*sc+s*s*LE[1]];
+    return resample(bzPts(ctl(al,T,ga,solveK(al,T,ga,Ld)),120),Ld);}
+  const L=LMAX*stage(t,.83,.89),ell=Ld-L,w=clamp((L-(LMAX-7))/7),al=(60-180*w)*D2R,f=resample(bzPts(ctl(al,LE,Math.PI,solveK(al,LE,Math.PI,ell)),120),ell);
+  return v=>v<=ell?f(v):[LE[0]-(v-ell),LE[1]];}
+const BG=[.8,.55],BMAX=Bl-Math.hypot(BG[0],BG[1])-.05,bsc=Bl/30;
+function bPath(t){
+  if(t<.89)return v=>[v,0];
+  if(t<.91){const th=-90*stage(t,.89,.91)*D2R;return v=>[v*Math.cos(th),v*Math.sin(th)];}
+  if(t<.94){const s=stage(t,.91,.94),al=(-90+10*s)*D2R,ga=(-90+210*s)*D2R;
+    const T=[2*s*(1-s)*20*bsc+s*s*BG[0],(1-s)*(1-s)*-Bl+2*s*(1-s)*-20*bsc+s*s*BG[1]];
+    return resample(bzPts(ctl(al,T,ga,solveK(al,T,ga,Bl)),120),Bl);}
+  const L=BMAX*stage(t,.94,.97),ell=Bl-L,al=-80*D2R,ga=120*D2R,f=resample(bzPts(ctl(al,BG,ga,solveK(al,BG,ga,ell)),120),ell);
+  return v=>v<=ell?f(v):[BG[0],BG[1]+(v-ell)];}
+function kf(k,t){if(!k)return[0,0];if(t<=k[0][0])return[k[0][1],k[0][2]];
+  for(let i=1;i<k.length;i++)if(t<=k[i][0]){const a=k[i-1],b=k[i],f=ease((t-a[0])/(b[0]-a[0]));return[a[1]+(b[1]-a[1])*f,a[2]+(b[2]-a[2])*f];}
+  const l=k[k.length-1];return[l[1],l[2]];}
+// ---- step panel
+const stepsEl=document.getElementById('steps'),descEl=document.getElementById('desc'),curEl=document.getElementById('cur'),countEl=document.getElementById('count');
+stepsEl.innerHTML=ST.map((s,i)=>`<li><button data-s="${i}"><b>${i+1}</b>${s[2]}</button></li>`).join('');
+const stepAt=t=>Math.max(0,ST.findIndex(s=>t<s[1]));
+let shownStep=-1;
+function showStep(s){if(s===shownStep)return;shownStep=s;countEl.textContent=`Pasul ${s+1} din ${ST.length}`;curEl.textContent=ST[s][2];descEl.textContent=ST[s][3];
+  stepsEl.querySelectorAll('button').forEach((b,i)=>{b.classList.toggle('on',i===s);b.classList.toggle('done',i<s);});}
+showStep(0);
+const host=document.getElementById('stage');
+if(!window.THREE){host.insertAdjacentHTML('beforeend','<p style="padding:20px">Biblioteca 3D nu s-a putut încărca.</p>');}
+else{
+const R=new THREE.WebGLRenderer({antialias:true,alpha:true});R.setPixelRatio(Math.min(2,devicePixelRatio));R.outputEncoding=THREE.sRGBEncoding;host.prepend(R.domElement);
+const scene=new THREE.Scene(),cam=new THREE.PerspectiveCamera(35,1,1,8000);
+scene.add(new THREE.HemisphereLight(0xffffff,0x8a7a66,.75));
+[[300,600,500,.65],[-300,300,-600,.4],[100,-600,300,.5]].forEach(([x,y,z,i])=>{const l=new THREE.DirectionalLight(0xffffff,i);l.position.set(x,y,z);scene.add(l);});
+const ctr=new THREE.OrbitControls(cam,R.domElement);ctr.enableDamping=true;
+const cx=(p.xL+p.xR)/2,cy=(p.yB+p.yF)/2;
+const outer=new THREE.Group(),inner=new THREE.Group(),shift=new THREE.Group();
+inner.rotation.x=-Math.PI/2;shift.position.set(-cx,cy,0);scene.add(outer);outer.add(inner);inner.add(shift);
+const cv=document.createElement('canvas');cv.width=Math.round(PW*S);cv.height=Math.round(PH*S);const g=cv.getContext('2d');
+const tex=new THREE.CanvasTexture(cv);tex.anisotropy=8;tex.encoding=THREE.sRGBEncoding;let artTex=null,showLines=true;
+const PO={polygonOffset:true,polygonOffsetFactor:1,polygonOffsetUnits:1};
+const outMat=new THREE.MeshStandardMaterial({map:tex,side:THREE.FrontSide,roughness:.85,...PO});
+const KR=new THREE.Color(0xc49a62).convertSRGBToLinear();
+const inMat=new THREE.MeshStandardMaterial({color:KR,side:THREE.BackSide,roughness:.95,...PO});
+const wOut=new THREE.MeshStandardMaterial({map:tex,side:THREE.FrontSide,roughness:.85,transparent:true,polygonOffset:true,polygonOffsetFactor:2,polygonOffsetUnits:2});
+const wIn=new THREE.MeshStandardMaterial({color:KR,side:THREE.BackSide,roughness:.95,transparent:true,polygonOffset:true,polygonOffsetFactor:2,polygonOffsetUnits:2});
+const edgeMat=new THREE.LineBasicMaterial({color:0x3a3027});
+const cutMat=new THREE.LineBasicMaterial({color:0x2f6bff,transparent:true,opacity:0});
+const V=(x,y)=>new THREE.Vector3(x,-y,0);
+const shape=q=>new THREE.Shape(q.map(([x,y])=>new THREE.Vector2(x,-y)));
+function geom(sh){const geo=new THREE.ShapeGeometry(sh);const ps=geo.attributes.position,uv=geo.attributes.uv;
+  for(let i=0;i<ps.count;i++)uv.setXY(i,ps.getX(i)/PW,1+ps.getY(i)/PH);return geo;}
+N.forEach(n=>{if(n.custom)return;
+  const geo=geom(shape(n.poly));
+  n.grp=new THREE.Group();n.grp.matrixAutoUpdate=false;
+  n.grp.add(new THREE.Mesh(geo,outMat),new THREE.Mesh(geo,inMat),new THREE.LineSegments(new THREE.EdgesGeometry(geo),edgeMat));
+  (n.parent?byId[n.parent].grp:shift).add(n.grp);
+  if(n.h){const p1=V(...n.h[0]),d=V(...n.h[1]).sub(p1).normalize();
+    const cc=n.poly.reduce((s,[x,y])=>s.add(V(x,y)),new THREE.Vector3()).divideScalar(n.poly.length).sub(p1);
+    if(d.x*cc.y-d.y*cc.x>0)d.negate();n.p1=p1;n.axis=d;}
+});
+// bending strips
+const mk=document.createElement('canvas');mk.width=Math.round(PW*2);mk.height=Math.round(PH*2);{const q=mk.getContext('2d');q.fillStyle='#000';q.fillRect(0,0,mk.width,mk.height);q.scale(2,2);q.fillStyle='#fff';
+  [F.lock,F.tB].forEach(pl=>{q.beginPath();pl.forEach(([x,y],i)=>i?q.lineTo(x,y):q.moveTo(x,y));q.closePath();q.fill();});}
+const mkT=new THREE.CanvasTexture(mk);
+const lamOut=new THREE.MeshStandardMaterial({map:tex,alphaMap:mkT,alphaTest:.5,side:THREE.FrontSide,roughness:.85});
+const lamIn=new THREE.MeshStandardMaterial({color:KR,alphaMap:mkT,alphaTest:.5,side:THREE.BackSide,roughness:.95});
+function makeStrip(o){const n=60,pos=new Float32Array((n+1)*6),uv=new Float32Array((n+1)*4),ix=[];
+  for(let r=0;r<=n;r++)for(let k2=0;k2<2;k2++){const i=r*2+k2,yd=o.yd(o.len*r/n);uv[i*2]=o.xs[k2]/PW;uv[i*2+1]=1-yd/PH;}
+  for(let r=0;r<n;r++){const a=r*2;ix.push(a,a+2,a+1,a+1,a+2,a+3);}
+  const geo=new THREE.BufferGeometry();geo.setAttribute('position',new THREE.BufferAttribute(pos,3));geo.setAttribute('uv',new THREE.BufferAttribute(uv,2));geo.setIndex(ix);
+  const ol=o.poly.filter(([x,y])=>o.v(y)>=-.01),lp=new Float32Array((ol.length+1)*3),lg=new THREE.BufferGeometry();lg.setAttribute('position',new THREE.BufferAttribute(lp,3));
+  const grp=new THREE.Group();grp.add(new THREE.Mesh(geo,lamOut),new THREE.Mesh(geo,lamIn),new THREE.Line(lg,edgeMat));o.parent.add(grp);
+  o.pose=t=>{const f=o.path(t),P=(x,v)=>{const[dy,dz]=f(Math.max(0,Math.min(o.len,v)));return o.loc(x,dy,dz);};
+    for(let r=0;r<=n;r++){const v=o.len*r/n;for(let k2=0;k2<2;k2++)pos.set(P(o.xs[k2],v),(r*2+k2)*3);}
+    geo.attributes.position.needsUpdate=true;geo.computeVertexNormals();
+    ol.concat([ol[0]]).forEach(([x,y],i)=>lp.set(P(x,o.v(y)),i*3));lg.attributes.position.needsUpdate=true;};
+  return o;}
+const strips=[
+ makeStrip({poly:F.lock,xs:G.lockX,len:Ld,yd:v=>p.lockY-v,v:y=>p.lockY-y,loc:(x,dy,dz)=>[x,-p.lockY-dz,dy],path:lamPath,parent:byId.tuck.grp}),
+ makeStrip({poly:F.tB,xs:[p.t0,p.t1],len:Bl,yd:v=>p.yF+v,v:y=>y-p.yF,loc:(x,dy,dz)=>[x,-p.yF-dy,-dz],path:bPath,parent:byId.tA.grp})];
+// waste: board minus cut outline, plus the finger hole
+const wsh=shape(BOARD);wsh.holes.push(new THREE.Path(c.map(([x,y])=>new THREE.Vector2(x,-y))));
+const waste=new THREE.Group();waste.add(new THREE.Mesh(geom(wsh),wOut),new THREE.Mesh(geom(wsh),wIn));shift.add(waste);
+const sliv=new THREE.Group();G.slivers.forEach(q=>{const ge=geom(shape(q));sliv.add(new THREE.Mesh(ge,wOut),new THREE.Mesh(ge,wIn));});shift.add(sliv);
+const cutLines=new THREE.Group();[c,...G.small].forEach(q=>{const pts=q.map(([x,y])=>new THREE.Vector3(x,-y,.4));if(q===c)pts.push(pts[0]);cutLines.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts),cutMat));});
+shift.add(cutLines);
+const M4=()=>new THREE.Matrix4();
+function pose(t){
+  outer.rotation.z=Math.PI*stage(t,.24,.30);
+  N.forEach(n=>{if(!n.h||n.custom)return;const[a,o]=kf(n.k,t);
+    n.grp.matrix.makeTranslation(n.p1.x,n.p1.y,0).multiply(M4().makeRotationAxis(n.axis,a*D2R)).multiply(M4().makeTranslation(-n.p1.x,-n.p1.y,o));
+    n.grp.matrixWorldNeedsUpdate=true;});
+  const gone=stage(t,.14,.24),bx=(G.board[0]+G.board[2])/2,by=(G.board[1]+G.board[3])/2;
+  cutMat.opacity=t<.06?0:t<.14?.35+.65*Math.abs(Math.sin((t-.06)*60)):1-gone;cutLines.visible=t>=.06&&t<.24;
+  waste.scale.setScalar(1+gone*.15);waste.position.set(-bx*gone*.15,by*gone*.15,gone*40);
+  sliv.position.set(0,0,-gone*30);
+  wOut.opacity=wIn.opacity=1-clamp((t-.17)/.07);waste.visible=sliv.visible=t<.24;
+  strips.forEach(o=>o.pose(t));
+  scene.updateMatrixWorld(true);
+  showStep(stepAt(t));
+}
+pose(1);
+const q4=new THREE.Quaternion();
+N.forEach(n=>{if(!n.up)return;n.grp.getWorldQuaternion(q4);
+  const u=new THREE.Vector3(...n.up).applyQuaternion(q4.clone().invert());n.rot=Math.atan2(u.x,u.y);
+  const nrm=new THREE.Vector3(0,0,1).applyQuaternion(q4);
+  if(n.side){n.name=nrm.x>0?'LATERAL DREAPTA':'LATERAL STÂNGA';n.sub='Peretele lateral exterior. Se rulează peste muchia de sus.';}
+  if(n.kind==='in')n.name='PERETE INTERIOR '+(nrm.x>0?'STÂNGA':'DREAPTA');});
+const bb=q=>{const xs=q.map(a=>a[0]),ys=q.map(a=>a[1]);return[Math.min(...xs),Math.min(...ys),Math.max(...xs),Math.max(...ys)]};
+const path=(q,close=true)=>{g.beginPath();q.forEach(([x,y],i)=>i?g.lineTo(x,y):g.moveTo(x,y));if(close)g.closePath();};
+function drawMap(){
+  g.setTransform(1,0,0,1,0,0);g.fillStyle='#f4efe6';g.fillRect(0,0,cv.width,cv.height);g.save();g.scale(S,S);
+  path(BOARD);g.fillStyle='#fbf8f2';g.fill();
+  g.save();path(G.bleed);g.clip();
+  g.lineJoin='round';N.forEach(n=>{path(n.poly);g.strokeStyle=n.col;g.lineWidth=12;g.stroke();});
+  N.forEach(n=>{path(n.poly);g.fillStyle=n.col;g.fill();
+    if(n.kind==='hid'&&n.id!=='tA'||n.kind==='part'&&!n.nohatch){g.save();g.clip();g.strokeStyle='#0000001a';g.lineWidth=1.2;for(let k2=-PH;k2<PW+PH;k2+=6){g.beginPath();g.moveTo(k2,0);g.lineTo(k2+PH,PH);g.stroke();}g.restore();}});
+  g.beginPath();G.bleed.forEach(([x,y],i)=>i?g.lineTo(x,y):g.moveTo(x,y));g.closePath();c.slice().reverse().forEach(([x,y],i)=>i?g.lineTo(x,y):g.moveTo(x,y));g.closePath();
+  G.slivers.forEach(q=>{q.forEach(([x,y],i)=>i?g.lineTo(x,y):g.moveTo(x,y));g.closePath();});
+  g.fillStyle='rgba(120,110,98,.38)';g.fill('evenodd');
+  g.restore();
+  N.forEach(n=>{path(n.poly);g.lineWidth=.35;g.strokeStyle='#2b241d';g.stroke();});
+  if(showLines){
+    path(G.bleed);g.strokeStyle='#2fa84f';g.lineWidth=.7;g.stroke();
+    g.strokeStyle='#1e2d5b';g.lineWidth=.6;path(c);g.stroke();G.small.forEach(q=>{path(q,false);g.stroke();});
+    g.setLineDash([3,2]);g.strokeStyle='#d8322b';g.lineWidth=.7;G.folds.forEach(f=>{path(f,false);g.stroke();});g.setLineDash([]);
+  }
+  N.forEach(n=>{if(!n.name)return;const[x1,y1,x2,y2]=bb(n.poly),isF=n.id==='front';const cx2=isF?x1+(x2-x1)*.78:(x1+x2)/2,cy2=(y1+y2)/2;
+    g.save();g.translate(cx2,cy2);g.rotate(n.rot||0);g.fillStyle='#1b1814';g.textAlign='center';g.textBaseline='middle';
+    const vert=Math.abs(Math.sin(n.rot||0))>.5,w=(vert?y2-y1:x2-x1)*(isF?.4:1),h=vert?x2-x1:y2-y1;
+    const big=Math.min(h*.2,w/(n.name.length*.62),16);
+    g.font=`800 ${big}px Archivo, sans-serif`;g.fillText(n.name,0,n.up?-big*.15:0);
+    if(n.up){g.font=`600 ${big*.55}px Archivo, sans-serif`;g.fillText('▲ SUSUL GRAFICII',0,-big*1.1);
+      g.fillStyle='#4a4038';g.fillText(`${Math.round(vert?y2-y1:x2-x1)} × ${Math.round(h)} mm`,0,big*.8);}
+    g.restore();});
+  g.restore();tex.needsUpdate=true;document.getElementById('flat').src=cv.toDataURL('image/png');
+}
+function legend(){const order=['lid','tuck','front','back','soL','soR','base','siL','siR','dL'];
+  document.getElementById('legend').innerHTML=order.map(id=>{const n=byId[id],[x1,y1,x2,y2]=bb(n.poly);
+    return `<li><span class="sw" style="background:${n.col}"></span><span><b>${n.name}</b><small>${n.sub||''}</small></span><span class="dim">${Math.round(x2-x1)} × ${Math.round(y2-y1)}</span></li>`}).join('')+
+    `<li><span class="sw" style="background:#d7d2ca"></span><span><b>Urechi, urechile clapetei, lamela, limba</b><small>Ascunse în pereți sau în interior. Ajunge o culoare plină.</small></span><span class="dim"></span></li>`;}
+document.fonts.ready.then(()=>{drawMap();legend();});drawMap();legend();
+const K=Math.max(PW,PH)/700,Hh=m.hb;
+const bcx=(G.board[0]+G.board[2])/2-cx,bcz=(G.board[1]+G.board[3])/2-cy,topD=1.95*Math.max(G.board[3]-G.board[1],(G.board[2]-G.board[0])/1.3);
+const T0=[0,Hh/2,0],views={top:[[bcx,topD,bcz+topD*.14],[bcx,0,bcz]],persp:[[400*K,330*K+Hh,480*K],T0],front:[[0,150*K+Hh,640*K],T0],back:[[0,170*K+Hh,-640*K],T0],side:[[640*K,160*K+Hh,60*K],T0],under:[[120*K,-580*K,260*K],T0]};
+const fit=k=>{const t=new THREE.Vector3(...views[k][1]),q=new THREE.Vector3(...views[k][0]);return q.sub(t).multiplyScalar(Math.max(1,1.3/cam.aspect)).add(t);};
+let tw2=null;function goView(k){tw2={from:cam.position.clone(),to:fit(k),tf:ctr.target.clone(),tt:new THREE.Vector3(...views[k][1]),t:0};}
+document.querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>goView(b.dataset.v));
+cam.position.set(...views.top[0]);ctr.target.set(...views.top[1]);
+const sl2=document.getElementById('t'),pb=document.getElementById('play');let playing=false,lastStep=-1;
+const setT=v=>{sl2.value=v;pose(v/1000);};
+const stopPlay=()=>{playing=false;pb.textContent='▶ Redă';};
+sl2.oninput=()=>{stopPlay();pose(sl2.value/1000)};
+pb.onclick=()=>{if(playing){stopPlay();return;}if(+sl2.value>=1000)setT(0);playing=true;lastStep=-1;pb.textContent='❚❚ Pauză';};
+const jump=i=>{i=Math.max(0,Math.min(ST.length-1,i));stopPlay();setT(Math.round(Math.min(1,ST[i][1]-.001)*1000));goView(ST[i][4]);};
+stepsEl.onclick=e=>{const b=e.target.closest('button');if(b)jump(+b.dataset.s);};
+document.getElementById('prev').onclick=()=>jump(stepAt(sl2.value/1000)-1);
+document.getElementById('next').onclick=()=>jump(stepAt(sl2.value/1000)+1);
+const mL=document.getElementById('mLabels');
+mL.onclick=()=>{outMat.map=wOut.map=lamOut.map=tex;outMat.needsUpdate=wOut.needsUpdate=lamOut.needsUpdate=true;mL.classList.add('on');};
+document.getElementById('art').onchange=e=>{const f=e.target.files[0];if(!f)return;const img=new Image();
+  img.onload=()=>{artTex=new THREE.Texture(img);artTex.encoding=THREE.sRGBEncoding;artTex.needsUpdate=true;artTex.anisotropy=8;outMat.map=wOut.map=lamOut.map=artTex;outMat.needsUpdate=wOut.needsUpdate=lamOut.needsUpdate=true;mL.classList.remove('on');};img.src=URL.createObjectURL(f);};
+const mLi=document.getElementById('mLines');
+mLi.onclick=()=>{showLines=!showLines;mLi.classList.toggle('on',showLines);mLi.textContent='Linii ștanță: '+(showLines?'vizibile':'ascunse');drawMap();};
+const mI=document.getElementById('mInside');let kraft=true;
+mI.onclick=()=>{kraft=!kraft;const col=new THREE.Color(kraft?0xc49a62:0xf3f0ea).convertSRGBToLinear();inMat.color.copy(col);wIn.color.copy(col);lamIn.color.copy(col);mI.textContent='Interior: '+(kraft?'kraft':'alb');};
+function size(){const w=host.clientWidth,h=host.clientHeight;R.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();}
+new ResizeObserver(size).observe(host);size();cam.position.copy(fit('top'));
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+setT(0);window.dbg={byId,cam,ctr};
+(function loop(){requestAnimationFrame(loop);
+  if(playing){let v=+sl2.value+(reduce?1000:2.2);if(v>=1000){v=1000;stopPlay();}setT(v);
+    const s=stepAt(v/1000);if(s!==lastStep){if(lastStep<0||ST[s][4]!==ST[lastStep][4])goView(ST[s][4]);lastStep=s;}}
+  if(tw2){tw2.t=Math.min(1,tw2.t+.04);cam.position.lerpVectors(tw2.from,tw2.to,ease(tw2.t));ctr.target.lerpVectors(tw2.tf,tw2.tt,ease(tw2.t));if(tw2.t>=1)tw2=null;}
+  ctr.update();R.render(scene,cam);})();
+}
+}
+</script>
+</body>
+</html>
