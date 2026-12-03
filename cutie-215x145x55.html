@@ -379,8 +379,20 @@ document.getElementById('prev').onclick=()=>jump(stepAt(sl2.value/1000)-1);
 document.getElementById('next').onclick=()=>jump(stepAt(sl2.value/1000)+1);
 const mL=document.getElementById('mLabels');
 mL.onclick=()=>{outMat.map=wOut.map=lamOut.map=tex;outMat.needsUpdate=wOut.needsUpdate=lamOut.needsUpdate=true;mL.classList.add('on');};
-document.getElementById('art').onchange=e=>{const f=e.target.files[0];if(!f)return;const img=new Image();
-  img.onload=()=>{artTex=new THREE.Texture(img);artTex.encoding=THREE.sRGBEncoding;artTex.needsUpdate=true;artTex.anisotropy=8;outMat.map=wOut.map=lamOut.map=artTex;outMat.needsUpdate=wOut.needsUpdate=lamOut.needsUpdate=true;mL.classList.remove('on');};img.src=URL.createObjectURL(f);};
+// Grafica încărcată acoperă dreptunghiul liniei de bleed (verde), nu toată coala.
+const setArt=src=>{const[x0,y0,x1,y1]=bb(G.bleed),a=document.createElement('canvas');a.width=cv.width;a.height=cv.height;const q=a.getContext('2d');q.fillStyle='#fff';q.fillRect(0,0,a.width,a.height);q.drawImage(src,x0*S,y0*S,(x1-x0)*S,(y1-y0)*S);artTex=new THREE.Texture(a);artTex.encoding=THREE.sRGBEncoding;artTex.needsUpdate=true;artTex.anisotropy=8;outMat.map=wOut.map=lamOut.map=artTex;outMat.needsUpdate=wOut.needsUpdate=lamOut.needsUpdate=true;mL.classList.remove('on');};
+const loadJS=s=>new Promise((ok,no)=>{const e=document.createElement('script');e.src=s;e.onload=ok;e.onerror=no;document.head.appendChild(e);});
+// Chrome/Edge/Firefox nu decodează TIFF nativ: decodăm cu UTIF.js (pako pentru TIFF cu compresie ZIP).
+async function decodeTiff(f){
+  if(!self.UTIF){await loadJS('https://cdn.jsdelivr.net/npm/pako@2.1.0/dist/pako_inflate.min.js');await loadJS('https://cdn.jsdelivr.net/npm/utif@3.1.0/UTIF.js');}
+  const buf=await f.arrayBuffer(),ifd=UTIF.decode(buf)[0];UTIF.decodeImage(buf,ifd);
+  const c=document.createElement('canvas');c.width=ifd.width;c.height=ifd.height;const cx=c.getContext('2d'),d=cx.createImageData(c.width,c.height);
+  d.data.set(UTIF.toRGBA8(ifd));cx.putImageData(d,0,0);return c;
+}
+document.getElementById('art').onchange=e=>{const f=e.target.files[0];if(!f)return;const img=new Image(),url=URL.createObjectURL(f);
+  img.onload=()=>{URL.revokeObjectURL(url);setArt(img);};
+  img.onerror=()=>{URL.revokeObjectURL(url);decodeTiff(f).then(setArt).catch(err=>{console.error(err);alert('Fișierul nu a putut fi citit. Încearcă PNG, JPG sau TIFF.');});};
+  img.src=url;};
 const mLi=document.getElementById('mLines');
 mLi.onclick=()=>{showLines=!showLines;mLi.classList.toggle('on',showLines);mLi.textContent='Linii ștanță: '+(showLines?'vizibile':'ascunse');drawMap();};
 const mI=document.getElementById('mInside');let kraft=true;
