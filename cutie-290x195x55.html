@@ -287,7 +287,7 @@ const lamOut=new THREE.MeshStandardMaterial({map:tex,alphaMap:mkT,alphaTest:.5,s
 const lamIn=new THREE.MeshStandardMaterial({color:KR,alphaMap:mkT,alphaTest:.5,side:THREE.BackSide,roughness:.95});
 function makeStrip(o){const n=60,pos=new Float32Array((n+1)*6),uv=new Float32Array((n+1)*4),ix=[];
   for(let r=0;r<=n;r++)for(let k2=0;k2<2;k2++){const i=r*2+k2,yd=o.yd(o.len*r/n);uv[i*2]=o.xs[k2]/PW;uv[i*2+1]=1-yd/PH;}
-  for(let r=0;r<n;r++){const a=r*2;ix.push(a,a+2,a+1,a+1,a+2,a+3);}
+  for(let r=0;r<n;r++){const a=r*2;ix.push(...(o.flip?[a,a+1,a+2,a+1,a+3,a+2]:[a,a+2,a+1,a+1,a+2,a+3]));}
   const geo=new THREE.BufferGeometry();geo.setAttribute('position',new THREE.BufferAttribute(pos,3));geo.setAttribute('uv',new THREE.BufferAttribute(uv,2));geo.setIndex(ix);
   const ol=o.poly.filter(([x,y])=>o.v(y)>=-.01),lp=new Float32Array((ol.length+1)*3),lg=new THREE.BufferGeometry();lg.setAttribute('position',new THREE.BufferAttribute(lp,3));
   const grp=new THREE.Group();grp.add(new THREE.Mesh(geo,lamOut),new THREE.Mesh(geo,lamIn),new THREE.Line(lg,edgeMat));o.parent.add(grp);
@@ -297,7 +297,7 @@ function makeStrip(o){const n=60,pos=new Float32Array((n+1)*6),uv=new Float32Arr
     ol.concat([ol[0]]).forEach(([x,y],i)=>lp.set(P(x,o.v(y)),i*3));lg.attributes.position.needsUpdate=true;};
   return o;}
 const strips=[
- makeStrip({poly:F.lock,xs:G.lockX,len:Ld,yd:v=>p.lockY-v,v:y=>p.lockY-y,loc:(x,dy,dz)=>[x,-p.lockY-dz,dy],path:lamPath,parent:byId.tuck.grp}),
+ makeStrip({poly:F.lock,flip:1,xs:G.lockX,len:Ld,yd:v=>p.lockY-v,v:y=>p.lockY-y,loc:(x,dy,dz)=>[x,-p.lockY-dz,dy],path:lamPath,parent:byId.tuck.grp}),
  makeStrip({poly:F.tB,xs:[p.t0,p.t1],len:Bl,yd:v=>p.yF+v,v:y=>y-p.yF,loc:(x,dy,dz)=>[x,-p.yF-dy,-dz],path:bPath,parent:byId.tA.grp})];
 // waste: board minus cut outline, plus the finger hole
 const wsh=shape(BOARD);wsh.holes.push(new THREE.Path(c.map(([x,y])=>new THREE.Vector2(x,-y))));
