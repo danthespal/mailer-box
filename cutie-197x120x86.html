@@ -271,6 +271,8 @@ const host=document.getElementById('stage');
 if(!window.THREE){host.insertAdjacentHTML('beforeend','<p style="padding:20px">Biblioteca 3D nu s-a putut încărca.</p>');}
 else{
 const R=new THREE.WebGLRenderer({antialias:true,alpha:true});R.setPixelRatio(Math.min(2,devicePixelRatio));R.outputEncoding=THREE.sRGBEncoding;host.prepend(R.domElement);
+// Desenăm doar când se schimbă ceva (poză, camera, texturi, mărime), nu la fiecare cadru al ecranului.
+let dirty=true;
 const scene=new THREE.Scene(),cam=new THREE.PerspectiveCamera(35,1,1,8000);
 scene.add(new THREE.HemisphereLight(0xffffff,0x8a7a66,.75));
 [[300,600,500,.65],[-300,300,-600,.4],[100,-600,300,.5]].forEach(([x,y,z,i])=>{const l=new THREE.DirectionalLight(0xffffff,i);l.position.set(x,y,z);scene.add(l);});
@@ -339,7 +341,7 @@ function pose(t){
   sliv.position.set(0,0,-gone*30);
   wOut.opacity=wIn.opacity=1-clamp((t-.17)/.07);waste.visible=sliv.visible=t<.24;
   strips.forEach(o=>o.pose(t));
-  scene.updateMatrixWorld(true);
+  scene.updateMatrixWorld(true);dirty=true;
   showStep(stepAt(t));
 }
 pose(1);
@@ -380,7 +382,9 @@ function drawMap(){
   g.beginPath();G.bleed.forEach(([x,y],i)=>i?g.lineTo(x,y):g.moveTo(x,y));g.closePath();c.slice().reverse().forEach(([x,y],i)=>i?g.lineTo(x,y):g.moveTo(x,y));g.closePath();
   G.slivers.forEach(q=>{q.forEach(([x,y],i)=>i?g.lineTo(x,y):g.moveTo(x,y));g.closePath();});
   g.fillStyle='rgba(120,110,98,.38)';g.fill('evenodd');
-  g.restore();g.restore();drawGuides(g,false);tex.needsUpdate=true;document.getElementById('flat').src=cv.toDataURL('image/png');
+  g.restore();g.restore();drawGuides(g,false);tex.needsUpdate=dirty=true;
+  // toBlob codează PNG-ul în afara firului principal, fără să blocheze pagina.
+  cv.toBlob(b=>{const im=document.getElementById('flat');URL.revokeObjectURL(im.src);im.src=URL.createObjectURL(b);});
 }
 function legend(){const order=['lid','tuck','front','back','soL','soR','base','siL','siR','dL'];
   document.getElementById('legend').innerHTML=order.map(id=>{const n=byId[id],[x1,y1,x2,y2]=bb(n.poly);
@@ -418,7 +422,7 @@ function applyMap(){
     const[x0,y0,x1,y1]=bb(G.bleed),q=artCv.getContext('2d');q.fillStyle='#fff';q.fillRect(0,0,artCv.width,artCv.height);q.drawImage(art,x0*S,y0*S,(x1-x0)*S,(y1-y0)*S);
     if(overlay)drawGuides(q,true);
     artTex.needsUpdate=true;map=artTex;}
-  outMat.map=wOut.map=lamOut.map=map;outMat.needsUpdate=wOut.needsUpdate=lamOut.needsUpdate=true;}
+  outMat.map=wOut.map=lamOut.map=map;outMat.needsUpdate=wOut.needsUpdate=lamOut.needsUpdate=dirty=true;}
 mL.onclick=()=>{useArt=false;applyMap();};
 mO.onclick=()=>{overlay=!(useArt&&overlay);useArt=true;applyMap();};
 const setArt=src=>{art=src;useArt=true;applyMap();};
@@ -442,7 +446,7 @@ host.addEventListener('drop',e=>{e.preventDefault();host.classList.remove('drop'
 const mLi=document.getElementById('mLines');
 mLi.onclick=()=>{showLines=!showLines;mLi.classList.toggle('on',showLines);mLi.textContent='Linii ștanță: '+(showLines?'vizibile':'ascunse');drawMap();if(useArt&&overlay)applyMap();};
 const mI=document.getElementById('mInside');let kraft=true;
-mI.onclick=()=>{kraft=!kraft;const col=new THREE.Color(kraft?0xc49a62:0xf3f0ea).convertSRGBToLinear();inMat.color.copy(col);wIn.color.copy(col);lamIn.color.copy(col);mI.textContent='Interior: '+(kraft?'kraft':'alb');};
+mI.onclick=()=>{kraft=!kraft;const col=new THREE.Color(kraft?0xc49a62:0xf3f0ea).convertSRGBToLinear();inMat.color.copy(col);wIn.color.copy(col);lamIn.color.copy(col);dirty=true;mI.textContent='Interior: '+(kraft?'kraft':'alb');};
 const mR=document.getElementById('mRotate');
 mR.onclick=()=>{ctr.autoRotate=!ctr.autoRotate;mR.classList.toggle('on',ctr.autoRotate);};
 document.getElementById('shot').onclick=()=>{R.render(scene,cam);const a=document.createElement('a');a.href=R.domElement.toDataURL('image/png');a.download=`cutie-${META.dims.replace(/ × /g,'x')}-pasul-${stepAt(sl2.value/1000)+1}.png`;a.click();};
@@ -473,15 +477,16 @@ addEventListener('keydown',e=>{if(e.ctrlKey||e.metaKey||e.altKey)return;const fs
   else if((e.key==='ArrowLeft'||e.key==='ArrowRight')&&tg.type!=='range')jump(stepAt(sl2.value/1000)+(e.key==='ArrowLeft'?-1:1));
   else return;
   e.preventDefault();});
-function size(){const w=host.clientWidth,h=host.clientHeight;R.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();}
+function size(){const w=host.clientWidth,h=host.clientHeight;R.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();dirty=true;}
 new ResizeObserver(size).observe(host);size();cam.position.copy(fit('top'));
 setT(0);window.dbg={byId,cam,ctr};
 (function loop(now){requestAnimationFrame(loop);
   if(playing){const dt=lastNow?Math.min(.1,(now-lastNow)/1000):0;lastNow=now;
     let v=head+dt*1000/PLAY_S*speed;if(v>=1000){v=1000;stopPlay();}head=v;setT(v);
     const s=stepAt(v/1000);if(s!==lastStep){if(lastStep<0||ST[s][4]!==ST[lastStep][4])goView(ST[s][4]);lastStep=s;}}
-  if(tw2){tw2.t=Math.min(1,tw2.t+.04);cam.position.lerpVectors(tw2.from,tw2.to,ease(tw2.t));ctr.target.lerpVectors(tw2.tf,tw2.tt,ease(tw2.t));if(tw2.t>=1)tw2=null;}
-  ctr.update();R.render(scene,cam);})();
+  if(tw2){tw2.t=Math.min(1,tw2.t+.04);cam.position.lerpVectors(tw2.from,tw2.to,ease(tw2.t));ctr.target.lerpVectors(tw2.tf,tw2.tt,ease(tw2.t));if(tw2.t>=1)tw2=null;dirty=true;}
+  // update() întoarce true cât timp camera se mișcă (tragere, inerție, rotire automată).
+  if(ctr.update()||dirty){dirty=false;R.render(scene,cam);}})();
 }
 }
 </script>
