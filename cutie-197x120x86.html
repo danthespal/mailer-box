@@ -398,7 +398,9 @@ const sl2=document.getElementById('t'),pb=document.getElementById('play');let pl
 const setT=v=>{sl2.value=v;pose(v/1000);};
 const stopPlay=()=>{playing=false;pb.textContent='▶ Redă';};
 sl2.oninput=()=>{stopPlay();pose(sl2.value/1000)};
-pb.onclick=()=>{if(playing){stopPlay();return;}if(+sl2.value>=1000)setT(0);playing=true;lastStep=-1;pb.textContent='❚❚ Pauză';};
+// Redarea parcurge toți pașii în ~35 s la 1×, în funcție de timp, nu de rata de cadre a ecranului.
+const PLAY_S=35;let head=0,lastNow=0;
+pb.onclick=()=>{if(playing){stopPlay();return;}if(+sl2.value>=1000)setT(0);head=+sl2.value;lastNow=0;playing=true;lastStep=-1;pb.textContent='❚❚ Pauză';};
 const jump=i=>{i=Math.max(0,Math.min(ST.length-1,i));stopPlay();setT(Math.round(Math.min(1,ST[i][1]-.001)*1000));goView(ST[i][4]);};
 stepsEl.onclick=e=>{const b=e.target.closest('button');if(b)jump(+b.dataset.s);};
 document.getElementById('prev').onclick=()=>jump(stepAt(sl2.value/1000)-1);
@@ -473,10 +475,10 @@ addEventListener('keydown',e=>{if(e.ctrlKey||e.metaKey||e.altKey)return;const fs
   e.preventDefault();});
 function size(){const w=host.clientWidth,h=host.clientHeight;R.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();}
 new ResizeObserver(size).observe(host);size();cam.position.copy(fit('top'));
-const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 setT(0);window.dbg={byId,cam,ctr};
-(function loop(){requestAnimationFrame(loop);
-  if(playing){let v=+sl2.value+(reduce?1000:2.2*speed);if(v>=1000){v=1000;stopPlay();}setT(v);
+(function loop(now){requestAnimationFrame(loop);
+  if(playing){const dt=lastNow?Math.min(.1,(now-lastNow)/1000):0;lastNow=now;
+    let v=head+dt*1000/PLAY_S*speed;if(v>=1000){v=1000;stopPlay();}head=v;setT(v);
     const s=stepAt(v/1000);if(s!==lastStep){if(lastStep<0||ST[s][4]!==ST[lastStep][4])goView(ST[s][4]);lastStep=s;}}
   if(tw2){tw2.t=Math.min(1,tw2.t+.04);cam.position.lerpVectors(tw2.from,tw2.to,ease(tw2.t));ctr.target.lerpVectors(tw2.tf,tw2.tt,ease(tw2.t));if(tw2.t>=1)tw2=null;}
   ctr.update();R.render(scene,cam);})();
