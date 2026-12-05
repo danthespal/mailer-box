@@ -34,8 +34,23 @@ p.lead{margin:0 0 14px;color:var(--mute);max-width:72ch}
 @media(max-width:900px){.main{grid-template-columns:minmax(0,1fr)}}
 .stage{position:relative;height:min(66vh,600px);min-height:340px;background:radial-gradient(circle at 50% 35%,light-dark(#fffaf2,#332d26),light-dark(#e2d6c4,#16130f));border-radius:14px;overflow:hidden;border:1px solid var(--line)}
 .stage canvas{display:block;width:100%;height:100%}
-.views{position:absolute;right:10px;top:10px;display:flex;flex-wrap:wrap;gap:4px;justify-content:flex-end;max-width:calc(100% - 20px)}
-.views button{min-height:36px;font-size:13px;padding:0 10px;background:color-mix(in srgb,var(--card) 88%,transparent)}
+.views{position:absolute;right:10px;top:10px;display:flex;flex-wrap:wrap;gap:4px;justify-content:flex-end;max-width:calc(100% - 66px)}
+.views button,.fsbtn{min-height:36px;font-size:13px;padding:0 10px;background:color-mix(in srgb,var(--card) 88%,transparent)}
+.fsbtn{position:absolute;left:10px;top:10px;width:44px;padding:0}
+.stage.drop{outline:3px dashed var(--red);outline-offset:-8px}
+.fscap,.fsbar{display:none}
+body.fs{overflow:hidden}
+body.fs .stage{position:fixed;inset:0;height:auto;min-height:0;border:0;border-radius:0;z-index:50}
+body.fs .fscap{display:flex;flex-direction:column;gap:2px;position:absolute;left:10px;top:56px;max-width:min(48ch,calc(100% - 20px));background:color-mix(in srgb,var(--card) 90%,transparent);border:1px solid var(--line);border-radius:12px;padding:10px 14px;font-size:14px}
+.fscap span{color:var(--mute)}
+@media(max-width:700px){.fscap span{display:none}}
+body.fs .fsbar{display:flex;flex-direction:column;gap:8px;position:absolute;left:50%;bottom:10px;transform:translateX(-50%);width:min(1100px,calc(100% - 20px));background:color-mix(in srgb,var(--card) 92%,transparent);border:1px solid var(--line);border-radius:14px;padding:10px 12px}
+.fsrow{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.fsbar .nav{display:flex;gap:6px}
+.fsbar .scrub{flex:1 1 260px;margin:0}
+.fsbar .tools{margin:0;gap:6px}
+.fsbar .tools button,.fsbar label.btn{min-height:38px;font-size:14px;padding:0 12px}
+@media(max-width:700px){.fsbar .tools{flex-wrap:nowrap;overflow-x:auto;padding-bottom:2px}.fsbar .tools>*{flex:none}}
 .scrub{display:flex;gap:10px;align-items:center;margin:10px 0}
 .scrub input{flex:1;accent-color:var(--red);height:44px}
 button,label.btn{font:600 15px Archivo,sans-serif;min-height:44px;padding:0 16px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px}
@@ -91,8 +106,11 @@ html{scroll-padding-top:16px}
     <div>
       <div class="stage" id="stage">
         <div class="views" role="group" aria-label="Unghi de vedere"><button data-v="top">Sus</button><button data-v="persp">3D</button><button data-v="front">Față</button><button data-v="back">Spate</button><button data-v="side">Lateral</button><button data-v="under">Dedesubt</button></div>
+        <button class="fsbtn" id="fs" aria-label="Ecran complet" title="Ecran complet (F)"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
+        <div class="fscap" aria-live="polite"><b id="capT"></b><span id="capD"></span></div>
+        <div class="fsbar" role="group" aria-label="Controale ecran complet"><div class="fsrow" id="fsRow"></div></div>
       </div>
-      <div class="scrub"><input type="range" id="t" min="0" max="1000" value="0" aria-label="Progresul procesului"></div>
+      <div class="scrub"><input type="range" id="t" min="0" max="1000" value="0" aria-label="Progresul procesului"><button id="speed" title="Viteza de redare" aria-label="Viteza de redare">1×</button></div>
     </div>
     <aside class="panel" aria-label="Pașii asamblării">
       <div class="count" id="count">Pasul 1</div>
@@ -105,8 +123,11 @@ html{scroll-padding-top:16px}
   <div class="tools">
     <button id="mLabels" class="on">Etichete fețe</button>
     <label class="btn">Încarcă grafica mea<input type="file" id="art" accept="image/*" hidden></label>
+    <button id="mOverlay" disabled title="Arată liniile de ștanță și numele fețelor peste grafica încărcată">Șablon peste grafică</button>
     <button id="mLines" class="on">Linii ștanță: vizibile</button>
     <button id="mInside">Interior: kraft</button>
+    <button id="mRotate">Rotire automată</button>
+    <button id="shot" title="Descarcă imaginea 3D curentă ca PNG">Salvează imagine</button>
   </div>
   <p class="note">Grafica încărcată trebuie să acopere toată pagina PDF (600 × 600 mm), aliniată cu macheta. Rămâne doar în browserul tău.</p>
   <ul class="secnav">
@@ -238,11 +259,12 @@ function kf(k,t){if(!k)return[0,0];if(t<=k[0][0])return[k[0][1],k[0][2]];
   for(let i=1;i<k.length;i++)if(t<=k[i][0]){const a=k[i-1],b=k[i],f=ease((t-a[0])/(b[0]-a[0]));return[a[1]+(b[1]-a[1])*f,a[2]+(b[2]-a[2])*f];}
   const l=k[k.length-1];return[l[1],l[2]];}
 // ---- step panel
-const stepsEl=document.getElementById('steps'),descEl=document.getElementById('desc'),curEl=document.getElementById('cur'),countEl=document.getElementById('count');
+const stepsEl=document.getElementById('steps'),descEl=document.getElementById('desc'),curEl=document.getElementById('cur'),countEl=document.getElementById('count'),capT=document.getElementById('capT'),capD=document.getElementById('capD');
 stepsEl.innerHTML=ST.map((s,i)=>`<li><button data-s="${i}"><b>${i+1}</b>${s[2]}</button></li>`).join('');
 const stepAt=t=>Math.max(0,ST.findIndex(s=>t<s[1]));
 let shownStep=-1;
 function showStep(s){if(s===shownStep)return;shownStep=s;countEl.textContent=`Pasul ${s+1} din ${ST.length}`;curEl.textContent=ST[s][2];descEl.textContent=ST[s][3];
+  capT.textContent=`${s+1}/${ST.length} · ${ST[s][2]}`;capD.textContent=ST[s][3];
   stepsEl.querySelectorAll('button').forEach((b,i)=>{b.classList.toggle('on',i===s);b.classList.toggle('done',i<s);});}
 showStep(0);
 const host=document.getElementById('stage');
@@ -257,7 +279,7 @@ const cx=(p.xL+p.xR)/2,cy=(p.yB+p.yF)/2;
 const outer=new THREE.Group(),inner=new THREE.Group(),shift=new THREE.Group();
 inner.rotation.x=-Math.PI/2;shift.position.set(-cx,cy,0);scene.add(outer);outer.add(inner);inner.add(shift);
 const cv=document.createElement('canvas');cv.width=Math.round(PW*S);cv.height=Math.round(PH*S);const g=cv.getContext('2d');
-const tex=new THREE.CanvasTexture(cv);tex.anisotropy=8;tex.encoding=THREE.sRGBEncoding;let artTex=null,showLines=true;
+const tex=new THREE.CanvasTexture(cv);tex.anisotropy=8;tex.encoding=THREE.sRGBEncoding;let showLines=true;
 const PO={polygonOffset:true,polygonOffsetFactor:1,polygonOffsetUnits:1};
 const outMat=new THREE.MeshStandardMaterial({map:tex,side:THREE.FrontSide,roughness:.85,...PO});
 const KR=new THREE.Color(0xc49a62).convertSRGBToLinear();
@@ -328,7 +350,26 @@ N.forEach(n=>{if(!n.up)return;n.grp.getWorldQuaternion(q4);
   if(n.side){n.name=nrm.x>0?'LATERAL DREAPTA':'LATERAL STÂNGA';n.sub='Peretele lateral exterior. Se rulează peste muchia de sus.';}
   if(n.kind==='in')n.name='PERETE INTERIOR '+(nrm.x>0?'STÂNGA':'DREAPTA');});
 const bb=q=>{const xs=q.map(a=>a[0]),ys=q.map(a=>a[1]);return[Math.min(...xs),Math.min(...ys),Math.max(...xs),Math.max(...ys)]};
-const path=(q,close=true)=>{g.beginPath();q.forEach(([x,y],i)=>i?g.lineTo(x,y):g.moveTo(x,y));if(close)g.closePath();};
+const path=(q,close=true,x=g)=>{x.beginPath();q.forEach(([a,b],i)=>i?x.lineTo(a,b):x.moveTo(a,b));if(close)x.closePath();};
+// Contururi, linii de ștanță și nume de fețe: peste macheta colorată sau, cu contur alb, peste grafica încărcată.
+function drawGuides(x,halo){
+  x.save();x.scale(S,S);
+  N.forEach(n=>{path(n.poly,true,x);x.lineWidth=.35;x.strokeStyle='#2b241d';x.stroke();});
+  if(showLines){
+    path(G.bleed,true,x);x.strokeStyle='#2fa84f';x.lineWidth=.7;x.stroke();
+    x.strokeStyle='#1e2d5b';x.lineWidth=.6;path(c,true,x);x.stroke();G.small.forEach(q=>{path(q,false,x);x.stroke();});
+    x.setLineDash([3,2]);x.strokeStyle='#d8322b';x.lineWidth=.7;G.folds.forEach(f=>{path(f,false,x);x.stroke();});x.setLineDash([]);
+  }
+  N.forEach(n=>{if(!n.name)return;const[x1,y1,x2,y2]=bb(n.poly),isF=n.id==='front';const cx2=isF?x1+(x2-x1)*.78:(x1+x2)/2,cy2=(y1+y2)/2;
+    x.save();x.translate(cx2,cy2);x.rotate(n.rot||0);x.fillStyle='#1b1814';x.textAlign='center';x.textBaseline='middle';x.lineJoin='round';x.strokeStyle='#fff';
+    const vert=Math.abs(Math.sin(n.rot||0))>.5,w=(vert?y2-y1:x2-x1)*(isF?.4:1),h=vert?x2-x1:y2-y1;
+    const big=Math.min(h*.2,w/(n.name.length*.62),16),txt=(s,y)=>{if(halo){x.lineWidth=big*.25;x.strokeText(s,0,y);}x.fillText(s,0,y);};
+    x.font=`800 ${big}px Archivo, sans-serif`;txt(n.name,n.up?-big*.15:0);
+    if(n.up){x.font=`600 ${big*.55}px Archivo, sans-serif`;txt('▲ SUSUL GRAFICII',-big*1.1);
+      x.fillStyle='#4a4038';txt(`${Math.round(vert?y2-y1:x2-x1)} × ${Math.round(h)} mm`,big*.8);}
+    x.restore();});
+  x.restore();
+}
 function drawMap(){
   g.setTransform(1,0,0,1,0,0);g.fillStyle='#f4efe6';g.fillRect(0,0,cv.width,cv.height);g.save();g.scale(S,S);
   path(BOARD);g.fillStyle='#fbf8f2';g.fill();
@@ -339,22 +380,7 @@ function drawMap(){
   g.beginPath();G.bleed.forEach(([x,y],i)=>i?g.lineTo(x,y):g.moveTo(x,y));g.closePath();c.slice().reverse().forEach(([x,y],i)=>i?g.lineTo(x,y):g.moveTo(x,y));g.closePath();
   G.slivers.forEach(q=>{q.forEach(([x,y],i)=>i?g.lineTo(x,y):g.moveTo(x,y));g.closePath();});
   g.fillStyle='rgba(120,110,98,.38)';g.fill('evenodd');
-  g.restore();
-  N.forEach(n=>{path(n.poly);g.lineWidth=.35;g.strokeStyle='#2b241d';g.stroke();});
-  if(showLines){
-    path(G.bleed);g.strokeStyle='#2fa84f';g.lineWidth=.7;g.stroke();
-    g.strokeStyle='#1e2d5b';g.lineWidth=.6;path(c);g.stroke();G.small.forEach(q=>{path(q,false);g.stroke();});
-    g.setLineDash([3,2]);g.strokeStyle='#d8322b';g.lineWidth=.7;G.folds.forEach(f=>{path(f,false);g.stroke();});g.setLineDash([]);
-  }
-  N.forEach(n=>{if(!n.name)return;const[x1,y1,x2,y2]=bb(n.poly),isF=n.id==='front';const cx2=isF?x1+(x2-x1)*.78:(x1+x2)/2,cy2=(y1+y2)/2;
-    g.save();g.translate(cx2,cy2);g.rotate(n.rot||0);g.fillStyle='#1b1814';g.textAlign='center';g.textBaseline='middle';
-    const vert=Math.abs(Math.sin(n.rot||0))>.5,w=(vert?y2-y1:x2-x1)*(isF?.4:1),h=vert?x2-x1:y2-y1;
-    const big=Math.min(h*.2,w/(n.name.length*.62),16);
-    g.font=`800 ${big}px Archivo, sans-serif`;g.fillText(n.name,0,n.up?-big*.15:0);
-    if(n.up){g.font=`600 ${big*.55}px Archivo, sans-serif`;g.fillText('▲ SUSUL GRAFICII',0,-big*1.1);
-      g.fillStyle='#4a4038';g.fillText(`${Math.round(vert?y2-y1:x2-x1)} × ${Math.round(h)} mm`,0,big*.8);}
-    g.restore();});
-  g.restore();tex.needsUpdate=true;document.getElementById('flat').src=cv.toDataURL('image/png');
+  g.restore();g.restore();drawGuides(g,false);tex.needsUpdate=true;document.getElementById('flat').src=cv.toDataURL('image/png');
 }
 function legend(){const order=['lid','tuck','front','back','soL','soR','base','siL','siR','dL'];
   document.getElementById('legend').innerHTML=order.map(id=>{const n=byId[id],[x1,y1,x2,y2]=bb(n.poly);
@@ -377,10 +403,23 @@ const jump=i=>{i=Math.max(0,Math.min(ST.length-1,i));stopPlay();setT(Math.round(
 stepsEl.onclick=e=>{const b=e.target.closest('button');if(b)jump(+b.dataset.s);};
 document.getElementById('prev').onclick=()=>jump(stepAt(sl2.value/1000)-1);
 document.getElementById('next').onclick=()=>jump(stepAt(sl2.value/1000)+1);
-const mL=document.getElementById('mLabels');
-mL.onclick=()=>{outMat.map=wOut.map=lamOut.map=tex;outMat.needsUpdate=wOut.needsUpdate=lamOut.needsUpdate=true;mL.classList.add('on');};
-// Grafica încărcată acoperă dreptunghiul liniei de bleed (verde), nu toată coala.
-const setArt=src=>{const[x0,y0,x1,y1]=bb(G.bleed),a=document.createElement('canvas');a.width=cv.width;a.height=cv.height;const q=a.getContext('2d');q.fillStyle='#fff';q.fillRect(0,0,a.width,a.height);q.drawImage(src,x0*S,y0*S,(x1-x0)*S,(y1-y0)*S);artTex=new THREE.Texture(a);artTex.encoding=THREE.sRGBEncoding;artTex.needsUpdate=true;artTex.anisotropy=8;outMat.map=wOut.map=lamOut.map=artTex;outMat.needsUpdate=wOut.needsUpdate=lamOut.needsUpdate=true;mL.classList.remove('on');};
+const mL=document.getElementById('mLabels'),mO=document.getElementById('mOverlay');
+// Textura exterioară: macheta cu etichete, sau grafica încărcată (opțional cu șablonul desenat peste ea).
+const artCv=document.createElement('canvas');artCv.width=cv.width;artCv.height=cv.height;
+const artTex=new THREE.CanvasTexture(artCv);artTex.encoding=THREE.sRGBEncoding;artTex.anisotropy=8;
+let art=null,useArt=false,overlay=false;
+function applyMap(){
+  mL.classList.toggle('on',!useArt);mO.classList.toggle('on',useArt&&overlay);mO.disabled=!art;
+  let map=tex;
+  if(useArt){
+    // Grafica încărcată acoperă dreptunghiul liniei de bleed (verde), nu toată coala.
+    const[x0,y0,x1,y1]=bb(G.bleed),q=artCv.getContext('2d');q.fillStyle='#fff';q.fillRect(0,0,artCv.width,artCv.height);q.drawImage(art,x0*S,y0*S,(x1-x0)*S,(y1-y0)*S);
+    if(overlay)drawGuides(q,true);
+    artTex.needsUpdate=true;map=artTex;}
+  outMat.map=wOut.map=lamOut.map=map;outMat.needsUpdate=wOut.needsUpdate=lamOut.needsUpdate=true;}
+mL.onclick=()=>{useArt=false;applyMap();};
+mO.onclick=()=>{overlay=!(useArt&&overlay);useArt=true;applyMap();};
+const setArt=src=>{art=src;useArt=true;applyMap();};
 const loadJS=s=>new Promise((ok,no)=>{const e=document.createElement('script');e.src=s;e.onload=ok;e.onerror=no;document.head.appendChild(e);});
 // Chrome/Edge/Firefox nu decodează TIFF nativ: decodăm cu UTIF.js (pako pentru TIFF cu compresie ZIP).
 async function decodeTiff(f){
@@ -389,20 +428,55 @@ async function decodeTiff(f){
   const c=document.createElement('canvas');c.width=ifd.width;c.height=ifd.height;const cx=c.getContext('2d'),d=cx.createImageData(c.width,c.height);
   d.data.set(UTIF.toRGBA8(ifd));cx.putImageData(d,0,0);return c;
 }
-document.getElementById('art').onchange=e=>{const f=e.target.files[0];if(!f)return;const img=new Image(),url=URL.createObjectURL(f);
+function loadArt(f){const img=new Image(),url=URL.createObjectURL(f);
   img.onload=()=>{URL.revokeObjectURL(url);setArt(img);};
   img.onerror=()=>{URL.revokeObjectURL(url);decodeTiff(f).then(setArt).catch(err=>{console.error(err);alert('Fișierul nu a putut fi citit. Încearcă PNG, JPG sau TIFF.');});};
-  img.src=url;};
+  img.src=url;}
+document.getElementById('art').onchange=e=>{const f=e.target.files[0];if(f)loadArt(f);};
+// Grafica se poate și trage direct peste scena 3D.
+host.addEventListener('dragover',e=>{if(!e.dataTransfer.types.includes('Files'))return;e.preventDefault();host.classList.add('drop');});
+host.addEventListener('dragleave',e=>{if(!host.contains(e.relatedTarget))host.classList.remove('drop');});
+host.addEventListener('drop',e=>{e.preventDefault();host.classList.remove('drop');const f=e.dataTransfer.files[0];if(f)loadArt(f);});
 const mLi=document.getElementById('mLines');
-mLi.onclick=()=>{showLines=!showLines;mLi.classList.toggle('on',showLines);mLi.textContent='Linii ștanță: '+(showLines?'vizibile':'ascunse');drawMap();};
+mLi.onclick=()=>{showLines=!showLines;mLi.classList.toggle('on',showLines);mLi.textContent='Linii ștanță: '+(showLines?'vizibile':'ascunse');drawMap();if(useArt&&overlay)applyMap();};
 const mI=document.getElementById('mInside');let kraft=true;
 mI.onclick=()=>{kraft=!kraft;const col=new THREE.Color(kraft?0xc49a62:0xf3f0ea).convertSRGBToLinear();inMat.color.copy(col);wIn.color.copy(col);lamIn.color.copy(col);mI.textContent='Interior: '+(kraft?'kraft':'alb');};
+const mR=document.getElementById('mRotate');
+mR.onclick=()=>{ctr.autoRotate=!ctr.autoRotate;mR.classList.toggle('on',ctr.autoRotate);};
+document.getElementById('shot').onclick=()=>{R.render(scene,cam);const a=document.createElement('a');a.href=R.domElement.toDataURL('image/png');a.download=`cutie-${META.dims.replace(/ × /g,'x')}-pasul-${stepAt(sl2.value/1000)+1}.png`;a.click();};
+const SPEEDS=[1,2,.5],spB=document.getElementById('speed');let speed=1;
+spB.onclick=()=>{speed=SPEEDS[(SPEEDS.indexOf(speed)+1)%SPEEDS.length];spB.textContent=fmt(speed)+'×';};
+// ---- ecran complet: scena ocupă tot ecranul, iar playerul și uneltele se mută în bara de jos
+const fsB=document.getElementById('fs'),fsRow=document.getElementById('fsRow'),fsBar=fsRow.parentNode;
+const moved=['.nav','.scrub','.tools'].map(s=>{const e=document.querySelector(s);return[e,e.parentNode,e.nextSibling];});
+function setFs(on){
+  if(on===document.body.classList.contains('fs'))return;
+  document.body.classList.toggle('fs',on);
+  if(on){fsRow.append(moved[0][0],moved[1][0]);fsBar.append(moved[2][0]);}
+  else moved.forEach(([e,par,nx])=>par.insertBefore(e,nx));
+  fsB.setAttribute('aria-label',on?'Ieși din ecranul complet':'Ecran complet');fsB.title=on?'Ieși (Esc)':'Ecran complet (F)';
+  fsB.querySelector('path').setAttribute('d',on?'M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5':'M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5');
+  const de=document.documentElement;
+  if(on&&!document.fullscreenElement&&de.requestFullscreen)de.requestFullscreen().catch(()=>{});
+  if(!on&&document.fullscreenElement)document.exitFullscreen();
+}
+fsB.onclick=()=>setFs(!document.body.classList.contains('fs'));
+document.addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement)setFs(false);});
+// Taste: F ecran complet; în ecran complet Spațiu redă/oprește, ← → pașii, Esc iese.
+addEventListener('keydown',e=>{if(e.ctrlKey||e.metaKey||e.altKey)return;const fs=document.body.classList.contains('fs'),tg=e.target;
+  if(e.key==='f'||e.key==='F')setFs(!fs);
+  else if(!fs)return;
+  else if(e.key==='Escape')setFs(false);
+  else if(e.key===' '&&!tg.closest('button,label'))pb.click();
+  else if((e.key==='ArrowLeft'||e.key==='ArrowRight')&&tg.type!=='range')jump(stepAt(sl2.value/1000)+(e.key==='ArrowLeft'?-1:1));
+  else return;
+  e.preventDefault();});
 function size(){const w=host.clientWidth,h=host.clientHeight;R.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();}
 new ResizeObserver(size).observe(host);size();cam.position.copy(fit('top'));
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 setT(0);window.dbg={byId,cam,ctr};
 (function loop(){requestAnimationFrame(loop);
-  if(playing){let v=+sl2.value+(reduce?1000:2.2);if(v>=1000){v=1000;stopPlay();}setT(v);
+  if(playing){let v=+sl2.value+(reduce?1000:2.2*speed);if(v>=1000){v=1000;stopPlay();}setT(v);
     const s=stepAt(v/1000);if(s!==lastStep){if(lastStep<0||ST[s][4]!==ST[lastStep][4])goView(ST[s][4]);lastStep=s;}}
   if(tw2){tw2.t=Math.min(1,tw2.t+.04);cam.position.lerpVectors(tw2.from,tw2.to,ease(tw2.t));ctr.target.lerpVectors(tw2.tf,tw2.tt,ease(tw2.t));if(tw2.t>=1)tw2=null;}
   ctr.update();R.render(scene,cam);})();
