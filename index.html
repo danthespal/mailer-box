@@ -9,7 +9,7 @@
 <style>
 /* VOICE: practical packaging studio, calm and exact
    IDEA: a sample shelf of folded boxes, each drawn to the same scale
-   PICTURE: three isometric boxes in their print colours, sized against each other
+   PICTURE: four isometric boxes in their print colours, sized against each other
    COLOUR and TYPE: corrugated kraft ground, ink black, one red accent; Archivo
    LAYOUT: title and lead, then one card per box with its drawing, key sizes and a clear button */
 :root{color-scheme:light dark;--bg:light-dark(#efe7da,#1d1a16);--card:light-dark(#fbf7f0,#2a2520);--ink:light-dark(#1b1814,#efe7da);--mute:light-dark(#6b6157,#b3a796);--line:light-dark(#d9cdbb,#3d362e);--red:#d8322b;--soft:light-dark(#f4ece0,#332d26)}
@@ -19,8 +19,9 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Archivo,syste
 .wrap{max-width:1240px;margin:auto;padding:clamp(24px,4vw,56px) max(4vw,16px)}
 h1{font-size:clamp(32px,5vw,52px);line-height:1.05;margin:0 0 10px;font-weight:800;text-wrap:balance}
 p.lead{margin:0 0 28px;color:var(--mute);max-width:66ch;font-size:17px}
-.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
-@media(max-width:960px){.cards{grid-template-columns:minmax(0,1fr)}}
+.cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
+@media(max-width:1240px){.cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.cards{grid-template-columns:minmax(0,1fr)}}
 .card{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column;text-decoration:none;color:inherit;transition:transform .2s,box-shadow .2s}
 .card:hover{transform:translateY(-3px);box-shadow:0 14px 30px #0000001c}
 .card:focus-visible{outline:3px solid var(--red);outline-offset:3px}
@@ -51,11 +52,11 @@ dt{color:var(--mute)}dd{margin:0;font-weight:600;text-align:right;white-space:no
     <li><b>2. Urmărește pașii</b>Tipar, ștanțare, scoaterea deșeului și fiecare pliere, până la închizătoarea de siguranță.</li>
     <li><b>3. Verifică grafica</b>Etichetele arată ce devine fiecare față și unde e susul. Poți încărca și grafica ta.</li>
   </ul>
-  <p class="note">Toate cele trei cutii au aceeași construcție: capac cu clapetă de închidere, pereți laterali dubli rulați spre interior și închizătoare cu lamelă și limbă de blocare.</p>
+  <p class="note">Toate cele patru cutii au aceeași construcție: capac cu clapetă de închidere, pereți laterali dubli rulați spre interior și închizătoare cu lamelă și limbă de blocare.</p>
 </main>
 <script>
 {
-const BOXES=[{"dims": "290 × 195 × 55", "file": "cutie-290x195x55.html", "W": 290, "D": 195, "H": 55, "tag": "Cea mai mare: lată și joasă.", "sheet": "610 × 700", "m": {"hb": 54.71, "db": 194.39, "dl": 194.74, "ov": 0.35, "lt": 54.3, "Bl": 30, "tw": 58, "slit": 118.0, "gap": 60.0, "lockW": 116.0, "Ld": 30, "hf": 54.2, "W": 289.8, "slots": 4, "slotH": 8.0, "slotLen": 39.0, "discW": 16.0, "discH": 8.0}}, {"dims": "215 × 145 × 55", "file": "cutie-215x145x55.html", "W": 215, "D": 145, "H": 55, "tag": "Mijlocie: aceeași înălțime, mai compactă.", "sheet": "520 × 600", "m": {"hb": 54.71, "db": 144.38, "dl": 144.73, "ov": 0.35, "lt": 54.36, "Bl": 25.01, "tw": 43.0, "slit": 88.0, "gap": 45.0, "lockW": 86.0, "Ld": 25, "hf": 54.2, "W": 214.8, "slots": 4, "slotH": 8.0, "slotLen": 29.0, "discW": 16.0, "discH": 8.0}}, {"dims": "197 × 120 × 86", "file": "cutie-197x120x86.html", "W": 197, "D": 120, "H": 86, "tag": "Cea mai mică ca suprafață, dar cea mai înaltă.", "sheet": "600 × 600", "m": {"hb": 85.72, "db": 119.37, "dl": 119.72, "ov": 0.35, "lt": 85.37, "Bl": 25.01, "tw": 39.5, "slit": 81.0, "gap": 41.5, "lockW": 79.0, "Ld": 25, "hf": 85.2, "W": 196.7, "slots": 2, "slotH": 7.0, "slotLen": 48.0, "discW": 14.0, "discH": 7.0}}];
+const BOXES=[{"dims": "290 × 195 × 55", "file": "cutie-290x195x55.html", "W": 290, "D": 195, "H": 55, "tag": "Cea mai mare: lată și joasă.", "sheet": "610 × 700", "m": {"hb": 54.71, "db": 194.39, "dl": 194.74, "ov": 0.35, "lt": 54.3, "Bl": 30, "tw": 58, "slit": 118.0, "gap": 60.0, "lockW": 116.0, "Ld": 30, "hf": 54.2, "W": 289.8, "slots": 4, "slotH": 8.0, "slotLen": 39.0, "discW": 16.0, "discH": 8.0}}, {"dims": "215 × 145 × 55", "file": "cutie-215x145x55.html", "W": 215, "D": 145, "H": 55, "tag": "Mijlocie: aceeași înălțime, mai compactă.", "sheet": "520 × 600", "m": {"hb": 54.71, "db": 144.38, "dl": 144.73, "ov": 0.35, "lt": 54.36, "Bl": 25.01, "tw": 43.0, "slit": 88.0, "gap": 45.0, "lockW": 86.0, "Ld": 25, "hf": 54.2, "W": 214.8, "slots": 4, "slotH": 8.0, "slotLen": 29.0, "discW": 16.0, "discH": 8.0}}, {"dims": "197 × 120 × 86", "file": "cutie-197x120x86.html", "W": 197, "D": 120, "H": 86, "tag": "Cea mai înaltă, pe o suprafață mică.", "sheet": "600 × 600", "m": {"hb": 85.72, "db": 119.37, "dl": 119.72, "ov": 0.35, "lt": 85.37, "Bl": 25.01, "tw": 39.5, "slit": 81.0, "gap": 41.5, "lockW": 79.0, "Ld": 25, "hf": 85.2, "W": 196.7, "slots": 2, "slotH": 7.0, "slotLen": 48.0, "discW": 14.0, "discH": 7.0}}, {"dims": "145 × 89 × 50", "file": "cutie-145x89x50.html", "W": 145, "D": 89, "H": 50, "tag": "Cea mai mică: compactă și joasă.", "sheet": "500 × 500", "m": {"hb": 50.41, "ov": 0.35, "lt": 50.06, "Bl": 25.01, "tw": 29.5, "slit": 61.0, "gap": 31.5, "lockW": 59.0, "Ld": 25.0, "slots": 2, "slotLen": 36.0, "discW": 10.0, "discH": 5.0}}];
 const fmt=x=>String(Math.round(x*10)/10).replace('.',',');
 const maxD=Math.max(...BOXES.map(b=>b.W+b.D)),maxH=Math.max(...BOXES.map(b=>(b.W+b.D)*.5+b.H));
 const s=Math.min(250/(maxD*.866),220/maxH);
